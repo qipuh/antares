@@ -1,19 +1,29 @@
 <template>
   <main class="services">
     <!-- Hero Section -->
-    <section class="hero gradient-bg">
-      <div class="container">
-        <h1>Nuestros Servicios</h1>
-        <p>Soluciones integrales en ingeniería, HSE y gestión social</p>
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&auto=format'); background-size: cover; background-position: center;">
+      <div class="hero-overlay"></div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <h1>Nuestros Servicios</h1>
+          <p class="hero-description">Soluciones integrales en ingeniería, HSE y gestión social para proyectos complejos</p>
+        </div>
       </div>
     </section>
 
     <!-- Servicios Grid -->
     <section class="section section-light">
       <div class="container">
+        <div class="section-header">
+          <h2>8 Áreas de Expertise</h2>
+          <p>Cobertura completa de servicios especializados</p>
+        </div>
         <div class="services-grid">
           <div class="service-card" v-for="service in mainServices" :key="service.id">
-            <div class="card-number">{{ service.number }}</div>
+            <div class="card-header">
+              <div class="card-number">{{ service.number }}</div>
+              <i class="fas fa-arrow-right card-icon"></i>
+            </div>
             <h3>{{ service.title }}</h3>
             <p class="service-description">{{ service.description }}</p>
           </div>
@@ -26,16 +36,43 @@
       <div class="container">
         <div class="objective-wrapper">
           <div class="objective-header">
-            <span class="objective-label">INGENIERÍA – HSE – GESTIÓN SOCIAL</span>
+            <span class="objective-label">NUESTRO ENFOQUE</span>
             <h2>Objetivo Principal</h2>
           </div>
-          <div class="objective-content">
-            <p>En proyectos de prospección, exploración y actividades <strong>greenfield y brownfield</strong>, operaciones de procesos y operaciones mina, el tiempo es <strong>clave</strong>. El objetivo es <strong>incrementar su productividad</strong> mediante una adecuada gestión del tiempo, supervisión eficiente y soporte técnico especializado.</p>
-
-            <p>Con la experiencia local y las capacidades de nuestro equipo de profesionales altamente calificados, <strong>brindamos soporte técnico y HSE en terreno en Perú y LATAM</strong>, realizando evaluaciones y diagnósticos rápidos y precisos del desempeño de los socios estratégicos.</p>
-
-            <p>Asimismo, aseguramos la calidad de los trabajos, <strong>desarrollamos diagnósticos de compras y abastecimiento</strong>, evaluamos modelos y tipos de maquinaria y equipos para exploración, apertura y cierre de proyectos, paradas de planta, mantenimiento y supervisamos empresas contratistas, junto con otros componentes clave para cada etapa del Proyecto y proceso.</p>
+          <div class="objective-grid">
+            <div class="objective-item">
+              <div class="objective-icon">
+                <i class="fas fa-rocket"></i>
+              </div>
+              <h4>Productividad</h4>
+              <p>Incrementamos la productividad mediante gestión eficiente del tiempo y supervisión especializada</p>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h4>Experiencia Local</h4>
+              <p>Equipo altamente calificado con presencia en Perú y LATAM realizando evaluaciones precisas</p>
+            </div>
+            <div class="objective-item">
+              <div class="objective-icon">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h4>Calidad Asegurada</h4>
+              <p>Diagnósticos especializados en compras, maquinaria y supervisión de contratistas</p>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="cta-box">
+          <h2>¿Necesitas nuestros servicios?</h2>
+          <p>Contáctanos hoy para discutir cómo podemos ayudarte con tu proyecto</p>
+          <RouterLink to="/contacto" class="btn btn-primary">Solicitar Consulta <i class="fas fa-arrow-right"></i></RouterLink>
         </div>
       </div>
     </section>
@@ -114,32 +151,65 @@ export default {
   color: #1a2a3f;
 }
 
-.gradient-bg {
-  background: linear-gradient(135deg, #0b1c2c 0%, #12344d 100%);
-  color: white;
-}
-
 .container {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 32px;
 }
 
+/* Hero */
 .hero {
-  padding: 100px 0;
+  height: 60vh;
+  min-height: 500px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(11, 28, 44, 0.75) 0%, rgba(18, 52, 77, 0.65) 100%);
+  z-index: 1;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.hero-content {
   text-align: center;
+  max-width: 800px;
+  color: white;
 }
 
-.hero h1 {
-  font-size: 3.5rem;
+.hero-content h1 {
+  font-size: 4rem;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
   font-weight: 700;
-  margin-bottom: 1rem;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
 }
 
-.hero p {
-  font-size: 1.1rem;
-  opacity: 0.95;
+.hero-description {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .section {
@@ -155,42 +225,81 @@ export default {
   background: #f0f4f8;
 }
 
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #1e3c4c, #c97e3a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.section-header p {
+  color: #4a627a;
+  font-size: 1.1rem;
+}
+
+/* Services Grid */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2.5rem;
-  margin-top: 2rem;
 }
 
 .service-card {
   background: white;
-  padding: 2rem 1.5rem;
-  border-radius: 28px;
-  box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.08);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   transition: all 0.35s ease;
-  border: 1px solid rgba(0, 0, 0, 0.02);
+  border: 1px solid #f0f0f0;
+  position: relative;
 }
 
 .service-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 28px 40px -15px rgba(0, 0, 0, 0.2);
-  border-color: rgba(201, 126, 58, 0.3);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(201, 126, 58, 0.15);
+  border-color: #c97e3a;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
 }
 
 .card-number {
-  font-size: 2.8rem;
+  font-size: 2.5rem;
   font-weight: 800;
-  color: rgba(201, 126, 58, 0.25);
+  color: #c97e3a;
   line-height: 1;
-  margin-bottom: 1rem;
+}
+
+.card-icon {
+  font-size: 1.5rem;
+  color: #c97e3a;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover .card-icon {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .service-card h3 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 600;
   color: #1a2a3f;
   margin-bottom: 1rem;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
 .service-description {
@@ -199,7 +308,7 @@ export default {
   line-height: 1.7;
 }
 
-/* Objective Section */
+/* Objetivo Principal */
 .objective-wrapper {
   max-width: 1000px;
   margin: 0 auto;
@@ -214,7 +323,7 @@ export default {
   display: inline-block;
   background: linear-gradient(90deg, #c97e3a 0%, #e09d5e 100%);
   color: white;
-  padding: 8px 20px;
+  padding: 8px 24px;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
@@ -228,58 +337,150 @@ export default {
   font-weight: 700;
   color: #1a2a3f;
   letter-spacing: -0.5px;
-  margin-top: 1.5rem;
 }
 
-.objective-content {
+.objective-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+.objective-item {
   background: white;
-  padding: 3rem;
-  border-radius: 32px;
-  box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.08);
-  border-left: 6px solid #c97e3a;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  text-align: center;
 }
 
-.objective-content p {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: #4a627a;
+.objective-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(201, 126, 58, 0.15);
+}
+
+.objective-icon {
+  font-size: 3rem;
+  color: #c97e3a;
   margin-bottom: 1.5rem;
 }
 
-.objective-content p:last-child {
-  margin-bottom: 0;
+.objective-item h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1a2a3f;
+  margin-bottom: 1rem;
 }
 
-.objective-content strong {
-  color: #c97e3a;
-  font-weight: 700;
+.objective-item p {
+  font-size: 0.95rem;
+  color: #4a627a;
+  line-height: 1.6;
 }
 
-@media (max-width: 900px) {
+/* CTA Box */
+.cta-box {
+  background: linear-gradient(135deg, #0b1c2c 0%, #12344d 100%);
+  border-radius: 20px;
+  padding: 4rem;
+  text-align: center;
+  color: white;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cta-box h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.cta-box p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 40px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(95deg, #c97e3a, #e09d5e);
+  color: white;
+  box-shadow: 0 8px 18px rgba(201, 126, 58, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(201, 126, 58, 0.45);
+  background: linear-gradient(95deg, #b56b2c, #d48c4a);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
   .container {
     padding: 0 24px;
   }
 
-  .hero h1 {
+  .hero {
+    height: 50vh;
+    min-height: 400px;
+  }
+
+  .hero-content h1 {
     font-size: 2.5rem;
+  }
+
+  .hero-description {
+    font-size: 1.1rem;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .service-card {
+    padding: 2rem;
+  }
+
+  .cta-box {
+    padding: 2.5rem;
+  }
+
+  .cta-box h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    height: 45vh;
+    min-height: 350px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
   }
 
   .services-grid {
     grid-template-columns: 1fr;
   }
 
-  .section {
-    padding: 60px 0;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero h1 {
-    font-size: 2rem;
-  }
-
-  .objective-content {
-    padding: 2rem;
+  .objective-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>
