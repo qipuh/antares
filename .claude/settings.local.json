@@ -11,7 +11,8 @@
       "Bash(git fsck *)",
       "Bash(rm -rf .git)",
       "Bash(git commit -m 'Initial commit: Complete Antares Resources website *)",
-      "Bash(git commit -m 'Add startup guide and finalize project *)"
+      "Bash(git commit -m 'Add startup guide and finalize project *)",
+      "Bash(git commit -m 'Add startup scripts for Windows development *)"
     ]
   }
 }
