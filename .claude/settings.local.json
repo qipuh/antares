@@ -12,7 +12,11 @@
       "Bash(rm -rf .git)",
       "Bash(git commit -m 'Initial commit: Complete Antares Resources website *)",
       "Bash(git commit -m 'Add startup guide and finalize project *)",
-      "Bash(git commit -m 'Add startup scripts for Windows development *)"
+      "Bash(git commit -m 'Add startup scripts for Windows development *)",
+      "Bash(npm --version)",
+      "Bash(php -v)",
+      "Bash(composer --version)",
+      "Bash(git commit -m 'Add Laragon-specific setup scripts and diagnostics *)"
     ]
   }
 }
