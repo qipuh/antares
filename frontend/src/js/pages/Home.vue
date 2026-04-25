@@ -1,131 +1,107 @@
 <template>
   <main class="home">
-    <!-- Hero Section cálido -->
-    <section class="hero">
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1>Soluciones Integrales en Ingeniería, HSE y Gestión Social</h1>
-          <p class="hero-tagline">Más de 15 años brindando consultoría especializada en proyectos complejos. Ingeniería responsable, seguridad total y sostenibilidad real.</p>
-          <div class="hero-cta">
-            <RouterLink to="/contacto" class="btn btn-primary">Hablemos de tu Proyecto</RouterLink>
-            <RouterLink to="/servicios" class="btn btn-secondary">Nuestros Servicios</RouterLink>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="image-hero">
-            <div class="image-placeholder"></div>
-            <p class="image-caption">Equipo especializado en terreno</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección de Impacto con historias -->
-    <section class="impact-stories">
-      <div class="section-header">
-        <h2>Nuestro Impacto en Comunidades</h2>
-        <p>Historias reales de proyectos que cambiaron vidas</p>
-      </div>
-      <div class="stories-grid">
-        <div class="story-card" v-for="story in stories" :key="story.id">
-          <div class="story-image">
-            <div class="image-placeholder"></div>
-          </div>
-          <div class="story-content">
-            <h3>{{ story.title }}</h3>
-            <p class="story-text">{{ story.description }}</p>
-            <div class="story-impact">
-              <span class="impact-badge">{{ story.impact }}</span>
+    <!-- Hero Section -->
+    <section class="hero gradient-bg">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <h1>Consultoría de <span class="hero-highlight">Ingeniería</span> y Gestión Integral</h1>
+            <p class="hero-description">Soluciones estratégicas para proyectos mineros, energéticos e infraestructurales.</p>
+            <div class="hero-buttons">
+              <RouterLink to="/servicios" class="btn btn-primary">Explorar Servicios <i class="fas fa-arrow-right"></i></RouterLink>
+              <RouterLink to="/contacto" class="btn btn-outline">Solicitar Consulta</RouterLink>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Servicios humanizados -->
-    <section class="services">
-      <div class="section-header">
-        <h2>Lo Que Hacemos</h2>
-        <p>Servicios diseñados para que los proyectos respeten a las personas y el ambiente</p>
-      </div>
-      <div class="services-grid">
-        <div class="service-card" v-for="service in mainServices" :key="service.id">
-          <div class="service-icon">
-            <ion-icon :name="service.icon"></ion-icon>
-          </div>
-          <h3>{{ service.title }}</h3>
-          <p>{{ service.description }}</p>
-          <RouterLink :to="`/servicios#${service.id}`" class="service-link">
-            Saber más →
-          </RouterLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- Equipo: cara visible -->
-    <section class="team-preview">
-      <div class="section-header">
-        <h2>Nuestro Equipo</h2>
-        <p>Somos personas comprometidas con hacer la diferencia</p>
-      </div>
-      <div class="team-grid">
-        <div class="team-member" v-for="member in teamMembers" :key="member.id">
-          <div class="member-image">
-            <div class="image-placeholder-person"></div>
-          </div>
-          <h4>{{ member.name }}</h4>
-          <p class="member-role">{{ member.role }}</p>
-          <p class="member-bio">{{ member.bio }}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Valores: lo que nos mueve -->
-    <section class="values">
-      <div class="section-header">
-        <h2>Lo Que Nos Motiva</h2>
-        <p>Principios que guían cada decisión que tomamos</p>
-      </div>
-      <div class="values-grid">
-        <div class="value-card" v-for="value in values" :key="value.id">
-          <div class="value-icon">
-            <ion-icon :name="value.icon"></ion-icon>
-          </div>
-          <h3>{{ value.title }}</h3>
-          <p>{{ value.description }}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonios auténticos -->
-    <section class="testimonials">
-      <div class="section-header">
-        <h2>Lo Que Dicen</h2>
-        <p>Voces de quienes han trabajado con nosotros</p>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial" v-for="testimonial in testimonials" :key="testimonial.id">
-          <div class="testimonial-content">
-            <p class="quote">"{{ testimonial.quote }}"</p>
-            <div class="testimonial-author">
-              <div class="author-photo">
-                <div class="image-placeholder-small"></div>
-              </div>
-              <div class="author-info">
-                <p class="author-name">{{ testimonial.name }}</p>
-                <p class="author-role">{{ testimonial.role }}</p>
-              </div>
-            </div>
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&auto=format" alt="equipo de ingenieros en terreno" style="object-fit: cover;">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Llamado a la acción final conversacional -->
-    <section class="final-cta">
-      <h2>¿Tienes un Proyecto que Importe?</h2>
-      <p>Queremos conocer tu historia y ayudarte a llevarla a cabo con responsabilidad</p>
-      <RouterLink to="/contacto" class="btn btn-primary btn-large">Cuéntanos tu Visión</RouterLink>
+    <!-- Servicios -->
+    <section class="section section-light" id="servicios">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nuestros Servicios</h2>
+          <p>Experiencia en soluciones integrales de ingeniería, HSE y gestión social.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card" v-for="service in mainServices.slice(0, 4)" :key="service.id">
+            <div class="card-number">{{ service.number }}</div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <RouterLink :to="`/servicios#${service.id}`" class="service-link">Conocer más <i class="fas fa-arrow-right"></i></RouterLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>15+</h3>
+            <p>AÑOS DE EXPERIENCIA</p>
+          </div>
+          <div class="stat-item">
+            <h3>100+</h3>
+            <p>PROYECTOS COMPLETADOS</p>
+          </div>
+          <div class="stat-item">
+            <h3>50+</h3>
+            <p>PROFESIONALES ESPECIALIZADOS</p>
+          </div>
+          <div class="stat-item">
+            <h3>99.8%</h3>
+            <p>TASA DE SATISFACCIÓN</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Por qué Antares -->
+    <section class="section section-light" id="nosotros">
+      <div class="container">
+        <div class="section-title">
+          <h2>Por Qué Antares Resources</h2>
+          <p>Nuestro diferencial competitivo</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature">
+            <i class="fas fa-chart-line"></i>
+            <h4>Expertise Comprobada</h4>
+            <p>Equipo multidisciplinario con experiencia en proyectos de alto impacto.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-gavel"></i>
+            <h4>Cumplimiento Normativo</h4>
+            <p>Aseguramos la eficacia de nuestros productos y servicios.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-chart-simple"></i>
+            <h4>Resultados Medibles</h4>
+            <p>Enfoque basado en datos con métricas claras de desempeño y ROI.</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-handshake"></i>
+            <h4>Relaciones a Largo Plazo</h4>
+            <p>Partnerships estratégicos con clientes que valoran la excelencia operacional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="section" style="padding-bottom: 40px;">
+      <div class="container">
+        <div class="cta-section">
+          <h3>Inicia tu Proyecto Hoy</h3>
+          <p>Cuéntanos sobre tu necesidad y conoce cómo podemos ayudarte.</p>
+          <RouterLink to="/contacto" class="btn btn-primary btn-cta">Contactar Ahora <i class="fas fa-comment"></i></RouterLink>
+        </div>
+      </div>
     </section>
   </main>
 </template>
@@ -135,122 +111,30 @@ export default {
   name: 'Home',
   data() {
     return {
-      stories: [
-        {
-          id: 1,
-          title: 'Agua Potable para 2000 Personas',
-          description: 'Un proyecto minero donde nuestro equipo de gestión social logró que los beneficiarios locales diseñaran junto con nosotros un sistema de agua que ahora usan diariamente.',
-          impact: '+2000 personas con acceso seguro a agua'
-        },
-        {
-          id: 2,
-          title: 'Capacitación Local en Seguridad',
-          description: 'Formamos a 150 trabajadores locales en protocolos HSE. Hoy en día, muchos son líderes de seguridad en sus operaciones.',
-          impact: '150 trabajadores certificados'
-        },
-        {
-          id: 3,
-          title: 'Fondo Comunitario Sostenible',
-          description: 'Ayudamos a estructurar un fondo de inversión social que ha financiado 20 proyectos de emprendimiento local en 3 años.',
-          impact: '20 emprendimientos generando ingresos'
-        }
-      ],
       mainServices: [
         {
           id: 'ingenieria',
-          icon: 'construct-outline',
+          number: '01',
           title: 'Ingeniería y Consultoría Técnica',
-          description: 'Diseño, desarrollo, evaluación y gestión de proyectos en minería, energía, hidrocarburos e infraestructura'
+          description: 'Diseño integral, evaluación y gestión de proyectos complejos en sectores minero, energético e infraestructural.'
         },
         {
           id: 'hse',
-          icon: 'shield-checkmark-outline',
-          title: 'Seguridad, Salud Ocupacional y Medio Ambiente',
-          description: 'Sistemas de gestión HSE conforme a ISO 45001, ISO 14001 e ISO 9001 y supervisión técnica especializada'
+          number: '02',
+          title: 'Sistemas de HSE',
+          description: 'Implementación de sistemas de gestión de Seguridad, Salud Ocupacional y Medio Ambiente conforme a normas internacionales.'
         },
         {
           id: 'riesgos',
-          icon: 'alert-circle-outline',
-          title: 'Gestión de Riesgos y Cumplimiento Normativo',
-          description: 'Planes HSE, matrices IPERC, evaluación de riesgos críticos y auditorías especializadas'
+          number: '03',
+          title: 'Gestión de Riesgos',
+          description: 'Evaluación de riesgos críticos, matrices IPERC y controles operacionales especializados.'
         },
         {
           id: 'gestion-social',
-          icon: 'people-outline',
+          number: '04',
           title: 'Gestión Social y Sostenibilidad',
-          description: 'Relacionamiento comunitario, gestión de stakeholders y programas de inversión social'
-        }
-      ],
-      teamMembers: [
-        {
-          id: 1,
-          name: 'Ing. Rosa Campos',
-          role: 'Coordinadora de Proyectos',
-          bio: '15 años en terreno. Cree que la ingeniería sin empatía es incompleta.'
-        },
-        {
-          id: 2,
-          name: 'Dr. Miguel Gutierrez',
-          role: 'Especialista en HSE',
-          bio: 'Apasionado por que la seguridad sea una realidad, no solo un número.'
-        },
-        {
-          id: 3,
-          name: 'Lic. Ana Morales',
-          role: 'Gestión Social',
-          bio: 'Escucha más que habla. Cree que las soluciones vienen de dialogar.'
-        },
-        {
-          id: 4,
-          name: 'Ing. Carlos Rivera',
-          role: 'Líder Ambiental',
-          bio: 'Convencido de que rentabilidad y sostenibilidad son compatibles.'
-        }
-      ],
-      values: [
-        {
-          id: 1,
-          icon: 'star-outline',
-          title: 'Excelencia',
-          description: 'Comprometidos con la máxima calidad en todos nuestros servicios y entregas'
-        },
-        {
-          id: 2,
-          icon: 'handshake-outline',
-          title: 'Integridad',
-          description: 'Actuamos con honestidad, transparencia y responsabilidad en todas nuestras acciones'
-        },
-        {
-          id: 3,
-          icon: 'shield-checkmark-outline',
-          title: 'Seguridad',
-          description: 'La seguridad es nuestra prioridad absoluta en colaboradores y clientes'
-        },
-        {
-          id: 4,
-          icon: 'leaf-outline',
-          title: 'Sostenibilidad',
-          description: 'Promovemos prácticas ambientales y sociales responsables en proyectos'
-        }
-      ],
-      testimonials: [
-        {
-          id: 1,
-          quote: 'Antares es diferente. No vienen con todas las respuestas. Vienen a aprender de nosotros y eso hace la diferencia.',
-          name: 'Gregorio Quispe',
-          role: 'Presidente de Comunidad, Puno'
-        },
-        {
-          id: 2,
-          quote: 'El equipo de seguridad nos capacitó, pero más importante: nos hizo sentir que nuestra vida importa.',
-          name: 'María López',
-          role: 'Trabajadora de proyecto minero'
-        },
-        {
-          id: 3,
-          quote: 'Vimos que de verdad les importaba el resultado. No era solo cumplir un reporte más.',
-          name: 'Ing. Fernando Soto',
-          role: 'Gerente General, Empresa de Energía'
+          description: 'Relacionamiento comunitario, mapeo de clima social y programas de inversión social sostenible.'
         }
       ]
     }
@@ -259,523 +143,353 @@ export default {
 </script>
 
 <style scoped>
-.home {
-  flex: 1;
-  background: var(--white);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Hero Section */
-.hero {
-  padding: 80px 20px;
-  background: linear-gradient(135deg, #0066cc 0%, #00aacc 100%);
+.home {
+  font-family: 'Inter', sans-serif;
+  color: #1a2a3f;
+  line-height: 1.4;
+  scroll-behavior: smooth;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #0b1c2c 0%, #12344d 100%);
   color: white;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section {
+  padding: 80px 0;
+  position: relative;
+}
+
+.section-light {
+  background: #ffffff;
+}
+
+.section-dark {
+  background: #f0f4f8;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title h2 {
+  background: linear-gradient(135deg, #1e3c4c, #c97e3a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.section-title p {
+  color: #4a627a;
+  font-size: 1.1rem;
+  max-width: 650px;
+  margin: 0.5rem auto 0;
+}
+
+/* Hero */
+.hero {
+  padding: 100px 0 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
 }
 
 .hero-content {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
+  flex: 1.2;
 }
 
-.hero-text h1 {
-  font-size: 3rem;
-  font-weight: 700;
+.hero-content h1 {
+  font-size: 3.5rem;
   line-height: 1.2;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.5px;
+  margin-bottom: 1rem;
 }
 
-.hero-tagline {
+.hero-highlight {
+  color: #e09d5e;
+}
+
+.hero-description {
   font-size: 1.2rem;
-  opacity: 0.95;
-  line-height: 1.7;
-  margin-bottom: 2.5rem;
-  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 1rem 0 1.5rem;
 }
 
-.hero-cta {
+.hero-buttons {
   display: flex;
-  gap: 1.5rem;
+  gap: 1rem;
+  margin-top: 2rem;
   flex-wrap: wrap;
 }
 
 .btn {
   display: inline-block;
-  padding: 14px 32px;
-  border-radius: 8px;
-  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 40px;
   font-weight: 600;
-  font-size: 1rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 2px solid transparent;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
   cursor: pointer;
+  border: none;
 }
 
 .btn-primary {
-  background: var(--accent-warm);
+  background: linear-gradient(95deg, #c97e3a, #e09d5e);
   color: white;
-  box-shadow: 0 4px 16px rgba(217, 126, 74, 0.3);
+  box-shadow: 0 8px 18px rgba(201, 126, 58, 0.25);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(217, 126, 74, 0.4);
-  background: #e89560;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px rgba(201, 126, 58, 0.35);
+  background: linear-gradient(95deg, #b56b2c, #d48c4a);
 }
 
-.btn-secondary {
-  border-color: white;
-  color: white;
+.btn-outline {
+  border: 1.5px solid #c97e3a;
   background: transparent;
+  color: #c97e3a;
 }
 
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
+.btn-outline:hover {
+  background: rgba(201, 126, 58, 0.08);
+  transform: translateY(-2px);
 }
 
-.btn-large {
-  padding: 16px 48px;
-  font-size: 1.1rem;
-}
-
-.hero-visual {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .hero-visual {
-    display: block;
-  }
-}
-
-.image-hero {
-  position: relative;
-}
-
-.image-placeholder {
-  width: 100%;
-  height: 400px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-  border-radius: 12px;
-  margin-bottom: 1rem;
-}
-
-.image-caption {
-  font-size: 0.9rem;
-  opacity: 0.9;
-  text-align: center;
-  margin: 0;
-}
-
-/* Section Headers */
-.section-header {
-  max-width: 1400px;
-  margin: 0 auto 3rem;
-  text-align: center;
-}
-
-.section-header h2 {
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: #0066cc;
-  margin-bottom: 0.8rem;
-  letter-spacing: -0.5px;
-}
-
-.section-header p {
-  font-size: 1.1rem;
-  color: var(--text-light);
-  font-weight: 400;
-}
-
-/* Impact Stories */
-.impact-stories {
-  padding: 100px 20px;
-  background: var(--light-cream);
-}
-
-.stories-grid {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2.5rem;
-}
-
-.story-card {
+.btn-cta {
   background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px var(--shadow);
-  transition: all 0.3s ease;
+  color: #1a2a3f;
+  box-shadow: none;
 }
 
-.story-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px var(--shadow-hover);
+.btn-cta:hover {
+  background: #f5f5f5;
 }
 
-.story-image {
+.hero-image {
+  flex: 0.9;
+  background: radial-gradient(circle at 30% 20%, rgba(201, 126, 58, 0.15), transparent);
+  border-radius: 40px;
+  padding: 10px;
+}
+
+.hero-image img {
   width: 100%;
-  height: 250px;
-  background: linear-gradient(135deg, #e8d4c8 0%, #d9cac0 100%);
+  border-radius: 32px;
+  box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s ease;
 }
 
-.image-placeholder {
-  width: 100%;
-  height: 100%;
-}
-
-.story-content {
-  padding: 2.5rem;
-}
-
-.story-card h3 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #0066cc;
-  margin-bottom: 1rem;
-}
-
-.story-text {
-  color: var(--text-light);
-  font-size: 0.95rem;
-  line-height: 1.7;
-  margin-bottom: 1.5rem;
-}
-
-.story-impact {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.impact-badge {
-  background: linear-gradient(90deg, #0066cc 0%, #00aacc 100%);
-  color: white;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
+.hero-image img:hover {
+  transform: scale(1.01);
 }
 
 /* Services */
-.services {
-  padding: 100px 20px;
-  background: white;
-}
-
 .services-grid {
-  max-width: 1400px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 2rem;
+  margin-top: 2rem;
 }
 
 .service-card {
   background: white;
-  padding: 2.5rem;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
-  text-align: center;
-  transition: all 0.3s ease;
+  padding: 2rem 1.5rem;
+  border-radius: 28px;
+  box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  border: 1px solid rgba(0, 0, 0, 0.02);
   position: relative;
-  overflow: hidden;
-}
-
-.service-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #0066cc 0%, #00aacc 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  z-index: 1;
 }
 
 .service-card:hover {
-  border-color: #00aacc;
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 102, 204, 0.15);
+  transform: translateY(-10px);
+  box-shadow: 0 28px 40px -15px rgba(0, 0, 0, 0.2);
+  border-color: rgba(201, 126, 58, 0.3);
 }
 
-.service-card:hover::before {
-  opacity: 1;
-}
-
-.service-icon {
-  font-size: 2.5rem;
-  color: #00aacc;
-  margin-bottom: 1.5rem;
-}
-
-.service-icon ion-icon {
-  font-size: 2.5rem;
+.card-number {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: rgba(201, 126, 58, 0.25);
+  line-height: 1;
+  margin-bottom: 1rem;
 }
 
 .service-card h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #0066cc;
-  margin-bottom: 1rem;
+  margin: 0.5rem 0 1rem;
+  font-size: 1.5rem;
 }
 
 .service-card p {
-  color: #555;
+  color: #4a627a;
   font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
 }
 
 .service-link {
-  color: #0066cc;
+  display: inline-block;
+  margin-top: 1.2rem;
+  color: #c97e3a;
+  font-weight: 600;
   text-decoration: none;
-  font-weight: 600;
-  transition: color 0.3s ease;
+  transition: 0.2s;
 }
 
-.service-link:hover {
-  color: #00aacc;
+.service-link i {
+  transition: transform 0.2s;
+  margin-left: 0.5rem;
 }
 
-/* Team Preview */
-.team-preview {
-  padding: 100px 20px;
-  background: var(--light-cream);
+.service-link:hover i {
+  transform: translateX(5px);
 }
 
-.team-grid {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 2.5rem;
-}
-
-.team-member {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 4px 12px var(--shadow);
-  transition: all 0.3s ease;
-}
-
-.team-member:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px var(--shadow);
-}
-
-.member-image {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  margin: 0 auto 1.5rem;
-  overflow: hidden;
-}
-
-.image-placeholder-person {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, var(--sage) 0%, var(--accent-warm) 100%);
-}
-
-.team-member h4 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #0066cc;
-  margin-bottom: 0.5rem;
-}
-
-.member-role {
-  color: #00aacc;
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-}
-
-.member-bio {
-  color: var(--text-light);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin: 0;
-  font-style: italic;
-}
-
-/* Values */
-.values {
-  padding: 100px 20px;
-  background: white;
-}
-
-.values-grid {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 2rem;
-}
-
-.value-card {
-  background: white;
-  padding: 2.5rem;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
-  text-align: center;
-  transition: all 0.3s ease;
-}
-
-.value-card:hover {
-  border-color: #00aacc;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-}
-
-.value-icon {
-  font-size: 2.5rem;
-  color: #00aacc;
-  margin-bottom: 1.5rem;
-}
-
-.value-icon ion-icon {
-  font-size: 2.5rem;
-}
-
-.value-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #0066cc;
-  margin-bottom: 0.8rem;
-}
-
-.value-card p {
-  color: #555;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-/* Testimonials */
-.testimonials {
-  padding: 100px 20px;
-  background: #f9f9f9;
-}
-
-.testimonials-grid {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-}
-
-.testimonial {
-  background: white;
-  padding: 2.5rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  border-left: 4px solid #0066cc;
-  transition: all 0.3s ease;
-}
-
-.testimonial:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 102, 204, 0.15);
-}
-
-.quote {
-  font-size: 1.05rem;
-  color: var(--text-dark);
-  line-height: 1.8;
-  margin-bottom: 1.5rem;
-  font-style: italic;
-}
-
-.testimonial-author {
+/* Stats */
+.stats-grid {
   display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.author-photo {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.image-placeholder-small {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, var(--sage) 0%, var(--accent-warm) 100%);
-}
-
-.author-info {
-  flex: 1;
-}
-
-.author-name {
-  font-weight: 700;
-  color: #0066cc;
-  font-size: 1rem;
-  margin: 0;
-}
-
-.author-role {
-  color: #555;
-  font-size: 0.85rem;
-  margin: 0.25rem 0 0 0;
-}
-
-/* Final CTA */
-.final-cta {
-  padding: 100px 20px;
-  background: linear-gradient(135deg, #0066cc 0%, #00aacc 100%);
-  color: white;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
   text-align: center;
+  background: linear-gradient(115deg, #11212e, #0b1a24);
+  border-radius: 60px;
+  padding: 3rem 2rem;
+  margin-top: 1rem;
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
 }
 
-.final-cta h2 {
-  font-size: 2.8rem;
-  font-weight: 700;
+.stat-item h3 {
+  font-size: 2.6rem;
+  color: #e09d5e;
+  margin-bottom: 0.25rem;
+}
+
+.stat-item p {
+  color: #cddfe7;
+  font-weight: 500;
+}
+
+/* Features */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.feature {
+  background: white;
+  border-radius: 32px;
+  padding: 1.8rem;
+  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.feature i {
+  font-size: 2.2rem;
+  color: #c97e3a;
   margin-bottom: 1rem;
-  letter-spacing: -0.5px;
 }
 
-.final-cta p {
+.feature h4 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+  color: #1a2a3f;
+}
+
+.feature p {
+  color: #4a627a;
+  font-size: 0.95rem;
+}
+
+/* CTA */
+.cta-section {
+  background: linear-gradient(105deg, #0f2c3b, #1b434f);
+  border-radius: 40px;
+  padding: 4rem 3rem;
+  text-align: center;
+  color: white;
+}
+
+.cta-section h3 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.cta-section p {
   font-size: 1.1rem;
-  opacity: 0.95;
-  margin-bottom: 2.5rem;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .stats-grid {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
 }
 
 @media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-image {
+    display: none;
+  }
+
+  .hero-grid {
+    flex-direction: column;
+  }
+
   .hero-content {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .hero-text h1 {
-    font-size: 2rem;
-  }
-
-  .section-header h2 {
-    font-size: 2rem;
-  }
-
-  .stories-grid,
-  .services-grid,
-  .team-grid,
-  .values-grid,
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .final-cta h2 {
-    font-size: 2rem;
+    flex: 1;
   }
 }
 </style>

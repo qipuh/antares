@@ -8,26 +8,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Database URL
-DB_DRIVER = os.getenv("DB_DRIVER", "mysql")
-DB_USER = os.getenv("DB_USER", "root")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "")
-DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_PORT = os.getenv("DB_PORT", "3306")
-DB_NAME = os.getenv("DB_NAME", "antares_resources")
-
-if DB_DRIVER == "mysql":
-    DATABASE_URL = f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-elif DB_DRIVER == "postgresql":
-    DATABASE_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-else:
-    DATABASE_URL = "sqlite:///./antares.db"
+# Database URL (using SQLite for now - no external DB needed)
+DATABASE_URL = "sqlite:///./antares.db"
 
 # Create engine
 engine = create_engine(
     DATABASE_URL,
     echo=os.getenv("DEBUG", "false").lower() == "true",
-    pool_pre_ping=True,
+    connect_args={"check_same_thread": False},
 )
 
 # Create session

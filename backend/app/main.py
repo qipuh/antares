@@ -43,7 +43,15 @@ app.add_middleware(
 # Base.metadata.create_all(bind=engine)
 
 # Include routers
-from app.api import router as api_router
+try:
+    from app.api import router as api_router
+except ImportError:
+    # When running from root
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+    from app.api import router as api_router
+
 app.include_router(api_router.router)
 
 # Health check endpoint

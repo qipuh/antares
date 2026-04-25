@@ -24,11 +24,11 @@ export default defineConfig({
         },
     },
     build: {
-        outDir: 'public/build',
+        outDir: 'dist',
         emptyOutDir: true,
         manifest: true,
         rollupOptions: {
-            input: 'resources/js/app.js',
+            input: 'src/js/app.js',
         },
     },
 })

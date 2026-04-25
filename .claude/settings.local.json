@@ -18,7 +18,16 @@
       "Bash(composer --version)",
       "Bash(git commit -m 'Add Laragon-specific setup scripts and diagnostics *)",
       "Bash(git commit -m 'Add simple command-based startup guides *)",
-      "Bash(git commit -m 'Add Python/FastAPI backend - Alternative to Laravel *)"
+      "Bash(git commit -m 'Add Python/FastAPI backend - Alternative to Laravel *)",
+      "Bash(python main.py)",
+      "Bash(curl -s http://localhost:8000/api/status)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(curl -s http://localhost:8000/api/services)",
+      "Bash(pkill -f \"python main.py\")",
+      "Bash(curl -s -I http://localhost:5174)",
+      "Bash(git reset *)",
+      "Bash(git commit -m ' *)",
+      "Bash(curl -s http://localhost:5174)"
     ]
   }
 }
