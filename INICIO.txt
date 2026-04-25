@@ -1,0 +1,204 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                      ANTARES RESOURCES SAC                                ║
+║                      Ingenieros Consultores                              ║
+║                                                                            ║
+║            🚀 Sitio Web Corporativo - Listo para Usar                    ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ INICIO RÁPIDO EN 3 PASOS                                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+PASO 1: Instalar dependencias (una sola vez)
+───────────────────────────────────────────
+  cd c:\laragon\www\antares
+  composer install
+  npm install
+
+
+PASO 2: Abrir DOS terminales en la carpeta del proyecto
+────────────────────────────────────────────────────────
+
+  TERMINAL 1 - Frontend (Vite):
+  ────────────────────────────
+  npm run dev
+
+  ✓ Espera a ver: "VITE v5.4.21  ready in XXX ms"
+  ✓ Notarás: "Local: http://localhost:5173/"
+
+
+  TERMINAL 2 - Backend (Laravel):
+  ───────────────────────────────
+  php artisan serve
+
+  ✓ Espera a ver: "Server running on http://localhost:8000"
+
+
+PASO 3: Abrir navegador
+───────────────────────
+  http://localhost:8000
+
+  ¡Eso es todo! Ya está funcionando.
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ CARACTERÍSTICAS DE LA WEB                                                  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  🏠 HOME - Página de inicio
+     └─ Hero section con CTA
+     └─ Servicios destacados
+     └─ Por qué elegirnos
+     └─ Llamada a acción
+
+  🔧 SERVICIOS - 6 servicios detallados
+     └─ Ingeniería y Consultoría Técnica
+     └─ Seguridad y HSE
+     └─ Gestión de Riesgos
+     └─ Capacitación
+     └─ Gestión Social
+     └─ Operaciones Especiales
+
+  👥 NOSOTROS - Información de la empresa
+     └─ Misión y Visión
+     └─ Valores corporativos
+     └─ Equipo y especialidades
+     └─ Alianzas estratégicas
+
+  📧 CONTACTO - Formulario de contacto
+     └─ Información de contacto
+     └─ Formulario con validación
+     └─ Enlaces a redes sociales
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ PERSONALIZACIONES RÁPIDAS                                                  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Cambiar COLORES:
+  ─────────────
+  Archivo: resources/css/global.css
+  Línea: --primary-color y --secondary-color
+
+
+  Cambiar LOGO:
+  ────────────
+  Archivo: resources/js/components/NavigationBar.vue
+  Busca: <div class="logo-icon">A</div>
+  Cambia "A" por tu texto o imagen
+
+
+  Cambiar INFORMACIÓN DE CONTACTO:
+  ────────────────────────────────
+  Archivo: resources/js/components/FooterComponent.vue
+  Busca: info@antaresresources.com
+  Reemplaza con tu email y teléfono
+
+
+  Cambiar CONTENIDO:
+  ─────────────────
+  Archivos: resources/js/pages/*.vue
+  Edita: data(), métodos, propiedades
+  Los cambios aparecen automáticamente
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ESTRUCTURA DE CARPETAS                                                     │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  antares/
+  ├── resources/
+  │   ├── js/
+  │   │   ├── pages/          ← PÁGINAS (edita aquí)
+  │   │   ├── components/     ← COMPONENTES (edita aquí)
+  │   │   ├── router/         ← RUTAS
+  │   │   └── app.js          ← ENTRADA
+  │   ├── css/
+  │   │   └── global.css      ← ESTILOS GLOBALES (edita aquí)
+  │   └── views/
+  │       └── app.blade.php   ← NO EDITAR
+  ├── routes/
+  │   └── web.php             ← RUTAS BACKEND
+  ├── public/                 ← ARCHIVOS PÚBLICOS
+  └── config/                 ← CONFIGURACIÓN
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ HOT RELOAD (Cambios Automáticos)                                           │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Mientras npm run dev esté activo:
+
+  ✓ Edita un archivo .vue     → Se actualiza automáticamente
+  ✓ Edita CSS                 → Se actualiza sin recargar
+  ✓ Edita JavaScript          → Se actualiza sin perder estado
+
+  Si no funciona: F5 (Refresh)
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ARCHIVOS DE DOCUMENTACIÓN                                                  │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  README.md              → Descripción del proyecto
+  INSTRUCCIONES.md      → Guía completa de instalación
+  GUIA_RAPIDA.md        → Inicio en 5 minutos
+  DEV_SETUP.md          → Guía de desarrollo
+  PROJECT_STRUCTURE.md  → Estructura detallada
+  CHECKLIST.md          → Lista de características
+  INICIO.txt            ← TÚ ESTÁS AQUÍ
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  ❌ "npm: command not found"
+  ✅ Instala Node.js desde nodejs.org
+
+  ❌ "composer: command not found"
+  ✅ Instala Composer desde getcomposer.org
+
+  ❌ Puerto 5173 en uso
+  ✅ npm run dev -- --port 5174
+
+  ❌ Puerto 8000 en uso
+  ✅ php artisan serve --port 8001
+
+  ❌ Cambios no aparecen
+  ✅ F5 (refresh) + verifica que npm run dev esté activo
+
+  ❌ Página en blanco
+  ✅ Abre F12 (Developer Tools) > Console para ver errores
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ COLORES CORPORATIVOS                                                       │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  #1a5f8f  ▮ Azul Profesional (Primario)
+  #0fbac3  ▮ Turquesa Moderno (Secundario)
+  #1a1a1a  ▮ Gris Oscuro (Footer)
+  #f9f9f9  ▮ Blanco Roto (Fondo)
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ COMPILAR PARA PRODUCCIÓN                                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Cuando estés listo para producción:
+
+  npm run build
+
+  Se generan archivos optimizados en: public/build/
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ NECESITAS AYUDA?                                                           │
+└────────────────────────────────────────────────────────────────────────────┘
+
+  Lee:
+  • DEV_SETUP.md    → para desarrollo
+  • INSTRUCCIONES.md → para instalación
+  • README.md       → para información general
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║              ¡Tu sitio web está listo para funcionar! 🚀                  ║
+║                                                                            ║
+║  Sigue los 3 pasos de arriba y abre:  http://localhost:8000              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
