@@ -1,5 +1,5 @@
 <template>
-  <nav class="navbar">
+  <nav class="navbar" :class="{ scrolled: isScrolled }">
     <div class="container">
       <nav class="nav-container">
         <RouterLink to="/" class="logo">
@@ -28,8 +28,15 @@ export default {
   name: 'NavigationBar',
   data() {
     return {
-      isMenuOpen: false
+      isMenuOpen: false,
+      isScrolled: false
     }
+  },
+  mounted() {
+    window.addEventListener('scroll', this.handleScroll)
+  },
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.handleScroll)
   },
   methods: {
     toggleMenu() {
@@ -37,6 +44,9 @@ export default {
     },
     closeMenu() {
       this.isMenuOpen = false
+    },
+    handleScroll() {
+      this.isScrolled = window.scrollY > 50
     }
   }
 }
@@ -51,6 +61,13 @@ export default {
   background: transparent;
   backdrop-filter: none;
   border-bottom: none;
+  transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: linear-gradient(180deg, rgba(11, 28, 44, 0.95) 0%, rgba(11, 28, 44, 0.7) 50%, transparent 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .gradient-bg {
