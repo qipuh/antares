@@ -84,6 +84,7 @@ body::before {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  padding-top: 0;
 }
 
 /* Scrollbar styling */

@@ -44,9 +44,13 @@ export default {
 
 <style scoped>
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
   z-index: 1000;
+  width: 100%;
+  background: rgba(11, 28, 44, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .gradient-bg {

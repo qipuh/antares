@@ -1,19 +1,15 @@
 <template>
   <main class="home">
     <!-- Hero Section -->
-    <section class="hero gradient-bg">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <h1>Consultoría de <span class="hero-highlight">Ingeniería</span> y Gestión Integral</h1>
-            <p class="hero-description">Soluciones estratégicas para proyectos mineros, energéticos e infraestructurales.</p>
-            <div class="hero-buttons">
-              <RouterLink to="/servicios" class="btn btn-primary">Explorar Servicios <i class="fas fa-arrow-right"></i></RouterLink>
-              <RouterLink to="/contacto" class="btn btn-outline">Solicitar Consulta</RouterLink>
-            </div>
-          </div>
-          <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&auto=format" alt="equipo de ingenieros en terreno" style="object-fit: cover;">
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1200&auto=format'); background-size: cover; background-position: center;">
+      <div class="hero-overlay"></div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <h1>Consultoría de <span class="hero-highlight">Ingeniería</span> y Gestión Integral</h1>
+          <p class="hero-description">Soluciones estratégicas para proyectos mineros, energéticos e infraestructurales.</p>
+          <div class="hero-buttons">
+            <RouterLink to="/servicios" class="btn btn-primary">Explorar Servicios <i class="fas fa-arrow-right"></i></RouterLink>
+            <RouterLink to="/contacto" class="btn btn-outline">Solicitar Consulta</RouterLink>
           </div>
         </div>
       </div>
@@ -213,54 +209,81 @@ h2 {
 
 /* Hero */
 .hero {
-  padding: 100px 0 120px;
+  height: 80vh;
+  min-height: 600px;
   position: relative;
   overflow: hidden;
-}
-
-.hero-grid {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
-  flex-wrap: wrap;
+  justify-content: center;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(11, 28, 44, 0.75) 0%, rgba(18, 52, 77, 0.65) 100%);
+  z-index: 1;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
 }
 
 .hero-content {
-  flex: 1.2;
+  text-align: center;
+  max-width: 800px;
+  color: white;
 }
 
 .hero-content h1 {
-  font-size: 3.5rem;
+  font-size: 4.5rem;
   line-height: 1.2;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .hero-highlight {
   color: #e09d5e;
+  display: block;
 }
 
 .hero-description {
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.85);
-  margin: 1rem 0 1.5rem;
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 1.5rem 0 2.5rem;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 .hero-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   margin-top: 2rem;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 .btn {
   display: inline-block;
-  padding: 12px 28px;
+  padding: 14px 32px;
   border-radius: 40px;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;
-  font-size: 0.95rem;
+  font-size: 1rem;
   cursor: pointer;
   border: none;
 }
@@ -268,52 +291,35 @@ h2 {
 .btn-primary {
   background: linear-gradient(95deg, #c97e3a, #e09d5e);
   color: white;
-  box-shadow: 0 8px 18px rgba(201, 126, 58, 0.25);
+  box-shadow: 0 8px 18px rgba(201, 126, 58, 0.35);
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 26px rgba(201, 126, 58, 0.35);
+  box-shadow: 0 14px 28px rgba(201, 126, 58, 0.45);
   background: linear-gradient(95deg, #b56b2c, #d48c4a);
 }
 
 .btn-outline {
-  border: 1.5px solid #c97e3a;
+  border: 2px solid rgba(255, 255, 255, 0.8);
   background: transparent;
-  color: #c97e3a;
+  color: white;
 }
 
 .btn-outline:hover {
-  background: rgba(201, 126, 58, 0.08);
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px);
+  border-color: white;
 }
 
 .btn-cta {
   background: white;
   color: #1a2a3f;
-  box-shadow: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
 }
 
 .btn-cta:hover {
   background: #f5f5f5;
-}
-
-.hero-image {
-  flex: 0.9;
-  background: radial-gradient(circle at 30% 20%, rgba(201, 126, 58, 0.15), transparent);
-  border-radius: 40px;
-  padding: 10px;
-}
-
-.hero-image img {
-  width: 100%;
-  border-radius: 32px;
-  box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.3);
-  transition: transform 0.4s ease;
-}
-
-.hero-image img:hover {
-  transform: scale(1.01);
 }
 
 /* Services */
@@ -456,13 +462,42 @@ h2 {
 }
 
 /* Responsive */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .hero-content h1 {
+    font-size: 3.5rem;
+  }
+
+  .hero-description {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
   .container {
     padding: 0 24px;
   }
 
+  .hero {
+    height: 70vh;
+    min-height: 500px;
+  }
+
   .hero-content h1 {
     font-size: 2.5rem;
+  }
+
+  .hero-description {
+    font-size: 1.1rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
   }
 
   .stats-grid {
@@ -473,23 +508,33 @@ h2 {
   .section {
     padding: 60px 0;
   }
-}
 
-@media (max-width: 768px) {
-  .hero-content h1 {
+  .section-title h2 {
     font-size: 2rem;
   }
+}
 
-  .hero-image {
-    display: none;
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
   }
 
-  .hero-grid {
-    flex-direction: column;
+  .hero {
+    height: 60vh;
+    min-height: 400px;
   }
 
-  .hero-content {
-    flex: 1;
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.9rem;
   }
 }
 </style>
