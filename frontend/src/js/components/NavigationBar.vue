@@ -48,9 +48,9 @@ export default {
   top: 0;
   z-index: 1000;
   width: 100%;
-  background: rgba(11, 28, 44, 0.8);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: none;
 }
 
 .gradient-bg {
@@ -74,12 +74,15 @@ export default {
 .logo {
   font-size: 1.6rem;
   font-weight: 700;
-  background: linear-gradient(125deg, #fff, #e0cba0);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  color: white;
   letter-spacing: -0.5px;
   text-decoration: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  text-shadow: 0 2px 12px rgba(224, 157, 94, 0.6);
 }
 
 .nav-links {
@@ -98,13 +101,15 @@ export default {
 
 .nav-links a {
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.95);
   font-weight: 500;
   transition: 0.2s;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .nav-links a:hover {
   color: #e09d5e;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
 .mobile-menu-btn {
@@ -152,7 +157,8 @@ export default {
     top: 70px;
     left: 0;
     right: 0;
-    background-color: #0b1c2c;
+    background-color: rgba(11, 28, 44, 0.95);
+    backdrop-filter: blur(10px);
     flex-direction: column;
     padding: 20px;
     max-height: 0;
