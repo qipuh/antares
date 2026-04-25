@@ -45,7 +45,7 @@
     </section>
 
     <!-- Services Overview -->
-    <section class="section section-dark">
+    <section class="section section-light services-section">
       <div class="container">
         <div class="section-header">
           <h2>Nuestros Servicios Principales</h2>
@@ -517,6 +517,35 @@ export default {
   font-size: 1rem;
 }
 
+/* Services Section */
+.services-section {
+  background: linear-gradient(180deg, #f9f9f9 0%, #ffffff 100%) !important;
+  padding: 120px 0 80px;
+}
+
+.services-section .service-showcase-card {
+  background: white;
+  border: 1px solid #e8e8e8;
+}
+
+.services-section .service-showcase-card h3,
+.services-section .service-showcase-card p {
+  color: #1a2a3f;
+}
+
+.services-section .service-showcase-card:hover {
+  background: white;
+  border-color: #c97e3a;
+  box-shadow: 0 15px 40px rgba(201, 126, 58, 0.2);
+}
+
+.services-section .section-header h2 {
+  background: linear-gradient(135deg, #1e3c4c, #c97e3a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
 /* Services Showcase */
 .services-showcase {
   display: grid;
@@ -526,17 +555,18 @@ export default {
 }
 
 .service-showcase-card {
-  background: rgba(255, 255, 255, 0.05);
+  background: white;
   padding: 2.5rem;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e8e8e8;
   transition: all 0.3s ease;
 }
 
 .service-showcase-card:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: white;
   transform: translateY(-5px);
   border-color: #c97e3a;
+  box-shadow: 0 15px 40px rgba(201, 126, 58, 0.2);
 }
 
 .service-number {
@@ -547,13 +577,13 @@ export default {
 }
 
 .service-showcase-card h3 {
-  color: white;
+  color: #1a2a3f;
   font-size: 1.3rem;
   margin-bottom: 1rem;
 }
 
 .service-showcase-card p {
-  color: rgba(255, 255, 255, 0.8);
+  color: #4a627a;
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 1.5rem;
@@ -576,13 +606,13 @@ export default {
 .services-cta {
   text-align: center;
   padding: 2rem;
-  background: rgba(201, 126, 58, 0.1);
+  background: rgba(201, 126, 58, 0.08);
   border-radius: 16px;
-  border: 1px solid rgba(201, 126, 58, 0.2);
+  border: 1px solid rgba(201, 126, 58, 0.15);
 }
 
 .services-cta p {
-  color: rgba(255, 255, 255, 0.9);
+  color: #4a627a;
   margin-bottom: 1.5rem;
   font-size: 1.1rem;
 }
