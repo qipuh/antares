@@ -1,0 +1,1 @@
+"""Antares Resources API Package"""

@@ -17,7 +17,8 @@
       "Bash(php -v)",
       "Bash(composer --version)",
       "Bash(git commit -m 'Add Laragon-specific setup scripts and diagnostics *)",
-      "Bash(git commit -m 'Add simple command-based startup guides *)"
+      "Bash(git commit -m 'Add simple command-based startup guides *)",
+      "Bash(git commit -m 'Add Python/FastAPI backend - Alternative to Laravel *)"
     ]
   }
 }
