@@ -1,77 +1,90 @@
 <template>
   <main class="about">
-    <section class="about-hero">
-      <h1>Sobre Nosotros</h1>
-      <p>Consultoría especializada en soluciones estratégicas de ingeniería y gestión integral</p>
-    </section>
-
-    <section class="about-intro">
-      <div class="about-wrapper">
-        <div class="intro-text">
-          <h2>Antares Resources</h2>
-          <p>Somos una firma consultora especializada en servicios de ingeniería, supervisión, auditoría y gerenciamiento de proyectos complejos a nivel nacional e internacional.</p>
-          <p>Con énfasis en Seguridad, Salud Ocupacional y Medio Ambiente (HSE), gestión social y sostenibilidad, nos posicionamos como referentes en los sectores minero, energético e industrial.</p>
-        </div>
-        <div class="intro-image">
-          <div class="image-placeholder"></div>
-        </div>
+    <!-- Hero Section -->
+    <section class="hero gradient-bg">
+      <div class="container">
+        <h1>Sobre Nosotros</h1>
+        <p>Consultoría especializada en soluciones estratégicas de ingeniería y gestión integral</p>
       </div>
     </section>
 
-    <section class="mission-vision">
-      <div class="mission-wrapper">
-        <div class="mv-card">
-          <h3>Misión</h3>
-          <p>Proveer soluciones integrales de consultoría de alta calidad, contribuyendo a la productividad, seguridad y sostenibilidad de nuestros clientes en proyectos estratégicos.</p>
-        </div>
-        <div class="mv-card">
-          <h3>Visión</h3>
-          <p>Ser la firma consultora líder en servicios de ingeniería y HSE en Perú y Latinoamérica, reconocida por excelencia, innovación y compromiso con la seguridad.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="values-section">
-      <div class="section-header">
-        <h2>Nuestros Valores</h2>
-        <p>Principios que guían nuestras acciones</p>
-      </div>
-      <div class="values-grid">
-        <div class="value-card" v-for="value in values" :key="value.id">
-          <div class="value-icon">
-            <ion-icon :name="value.icon"></ion-icon>
-          </div>
-          <h4>{{ value.title }}</h4>
-          <p>{{ value.description }}</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="team-section">
-      <div class="section-header">
-        <h2>Nuestro Equipo</h2>
-        <p>Profesionales especializados y comprometidos</p>
-      </div>
-      <div class="team-content">
-        <p class="team-intro">Contamos con más de 50 profesionales altamente calificados con especialización en:</p>
-        <div class="specialties-grid">
-          <div class="specialty-item" v-for="specialty in specialties" :key="specialty">
-            <ion-icon name="checkmark-circle-outline"></ion-icon>
-            {{ specialty }}
+    <!-- Intro Section -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="intro-wrapper">
+          <div class="intro-text">
+            <h2>Antares Resources</h2>
+            <p>Somos una firma consultora especializada en servicios de ingeniería, supervisión, auditoría y gerenciamiento de proyectos complejos a nivel nacional e internacional.</p>
+            <p>Con énfasis en Seguridad, Salud Ocupacional y Medio Ambiente (HSE), gestión social y sostenibilidad, nos posicionamos como referentes en los sectores minero, energético e industrial.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="experience-section">
-      <div class="section-header">
-        <h2>Experiencia y Trayectoria</h2>
-        <p>Más de 15 años sirviendo a la industria</p>
+    <!-- Mission & Vision -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="mv-wrapper">
+          <div class="mv-card">
+            <h3>Misión</h3>
+            <p>Proveer soluciones integrales de consultoría de alta calidad, contribuyendo a la productividad, seguridad y sostenibilidad de nuestros clientes en proyectos estratégicos.</p>
+          </div>
+          <div class="mv-card">
+            <h3>Visión</h3>
+            <p>Ser la firma consultora líder en servicios de ingeniería y HSE en Perú y Latinoamérica, reconocida por excelencia, innovación y compromiso con la seguridad.</p>
+          </div>
+        </div>
       </div>
-      <div class="experience-grid">
-        <div class="exp-card" v-for="item in experience" :key="item.id">
-          <h4>{{ item.title }}</h4>
-          <p>{{ item.content }}</p>
+    </section>
+
+    <!-- Values -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nuestros Valores</h2>
+          <p>Principios que guían nuestras acciones</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card" v-for="value in values" :key="value.id">
+            <i :class="`fas ${value.icon}`"></i>
+            <h4>{{ value.title }}</h4>
+            <p>{{ value.description }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nuestro Equipo</h2>
+          <p>Profesionales especializados y comprometidos</p>
+        </div>
+        <div class="team-content">
+          <p class="team-intro">Contamos con más de 50 profesionales altamente calificados con especialización en:</p>
+          <div class="specialties-grid">
+            <div class="specialty-item" v-for="specialty in specialties" :key="specialty">
+              <i class="fas fa-check-circle"></i>
+              {{ specialty }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-title">
+          <h2>Experiencia y Trayectoria</h2>
+          <p>Más de 15 años sirviendo a la industria</p>
+        </div>
+        <div class="experience-grid">
+          <div class="exp-card" v-for="item in experience" :key="item.id">
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.content }}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -86,25 +99,25 @@ export default {
       values: [
         {
           id: 1,
-          icon: 'star-outline',
+          icon: 'fa-star',
           title: 'Excelencia',
           description: 'Comprometidos con la máxima calidad en todos nuestros servicios y entregas.'
         },
         {
           id: 2,
-          icon: 'handshake-outline',
+          icon: 'fa-handshake',
           title: 'Integridad',
           description: 'Actuamos con honestidad, transparencia y responsabilidad en todas nuestras acciones.'
         },
         {
           id: 3,
-          icon: 'shield-checkmark-outline',
+          icon: 'fa-shield-alt',
           title: 'Seguridad',
           description: 'La seguridad es nuestra prioridad absoluta en colaboradores y clientes.'
         },
         {
           id: 4,
-          icon: 'leaf-outline',
+          icon: 'fa-leaf',
           title: 'Sostenibilidad',
           description: 'Promovemos prácticas ambientales y sociales responsables en proyectos.'
         }
@@ -142,186 +155,171 @@ export default {
 </script>
 
 <style scoped>
-.about {
-  flex: 1;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.about-hero {
-  background: #ffffff;
-  padding: 80px 20px;
-  border-bottom: 1px solid #e0e0e0;
+.about {
+  font-family: 'Inter', sans-serif;
+  color: #1a2a3f;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #0b1c2c 0%, #12344d 100%);
+  color: white;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.hero {
+  padding: 100px 0;
   text-align: center;
 }
 
-.about-hero h1 {
-  font-size: 3rem;
-  font-weight: 300;
-  color: #1a1a1a;
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
   margin-bottom: 1rem;
-  letter-spacing: -0.5px;
 }
 
-.about-hero p {
+.hero p {
   font-size: 1.1rem;
-  color: #666;
-  font-weight: 400;
+  opacity: 0.95;
 }
 
-.about-intro {
-  padding: 100px 20px;
-  background-color: #ffffff;
+.section {
+  padding: 80px 0;
+  position: relative;
 }
 
-.about-wrapper {
-  max-width: 1400px;
+.section-light {
+  background: #ffffff;
+}
+
+.section-dark {
+  background: #f0f4f8;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #1e3c4c, #c97e3a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.section-title p {
+  color: #4a627a;
+  font-size: 1.1rem;
+}
+
+/* Intro */
+.intro-wrapper {
+  max-width: 800px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
 }
 
 .intro-text h2 {
-  font-size: 2.2rem;
+  font-size: 2.5rem;
   font-weight: 600;
-  color: #1a1a1a;
   margin-bottom: 1.5rem;
+  color: #1a2a3f;
 }
 
 .intro-text p {
   font-size: 1.05rem;
-  color: #666;
+  color: #4a627a;
   line-height: 1.8;
   margin-bottom: 1.5rem;
 }
 
-.intro-image {
-  height: 400px;
-}
-
-.image-placeholder {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
-  border-radius: 8px;
-}
-
-.mission-vision {
-  padding: 80px 20px;
-  background: #f9f9f9;
-}
-
-.mission-wrapper {
-  max-width: 1400px;
-  margin: 0 auto;
+/* Mission & Vision */
+.mv-wrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 3rem;
 }
 
 .mv-card {
   background: white;
   padding: 3rem;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  border-radius: 32px;
+  box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.08);
 }
 
 .mv-card h3 {
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #1a2a3f;
   margin-bottom: 1.5rem;
 }
 
 .mv-card p {
   font-size: 1rem;
-  color: #666;
+  color: #4a627a;
   line-height: 1.8;
 }
 
-.values-section {
-  padding: 100px 20px;
-  background: white;
-}
-
-.section-header {
-  max-width: 1400px;
-  margin: 0 auto 3rem;
-  text-align: center;
-}
-
-.section-header h2 {
-  font-size: 2.8rem;
-  font-weight: 300;
-  color: #1a1a1a;
-  margin-bottom: 1rem;
-  letter-spacing: -0.3px;
-}
-
-.section-header p {
-  font-size: 1.1rem;
-  color: #666;
-  font-weight: 400;
-}
-
+/* Values */
 .values-grid {
-  max-width: 1400px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
 }
 
 .value-card {
   background: white;
-  padding: 2.5rem;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
+  border-radius: 32px;
+  padding: 1.8rem;
+  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
   text-align: center;
-  transition: all 0.3s ease;
 }
 
 .value-card:hover {
-  border-color: #d4af37;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px -10px rgba(201, 126, 58, 0.15);
 }
 
-.value-icon {
-  font-size: 2.5rem;
-  color: #d4af37;
-  margin-bottom: 1.5rem;
-}
-
-.value-icon ion-icon {
-  font-size: 2.5rem;
+.value-card i {
+  font-size: 2.2rem;
+  color: #c97e3a;
+  margin-bottom: 1rem;
 }
 
 .value-card h4 {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: #1a1a1a;
-  margin-bottom: 0.8rem;
+  color: #1a2a3f;
+  margin-bottom: 0.75rem;
 }
 
 .value-card p {
+  color: #4a627a;
   font-size: 0.95rem;
-  color: #666;
-  line-height: 1.6;
 }
 
-.team-section {
-  padding: 100px 20px;
-  background: #f9f9f9;
-}
-
+/* Team */
 .team-content {
-  max-width: 1400px;
+  max-width: 1000px;
   margin: 0 auto;
 }
 
 .team-intro {
   font-size: 1.05rem;
-  color: #666;
+  color: #1a2a3f;
   margin-bottom: 2.5rem;
   text-align: center;
 }
@@ -335,35 +333,23 @@ export default {
 .specialty-item {
   background: white;
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 32px;
   display: flex;
   align-items: center;
   gap: 1rem;
   font-size: 0.95rem;
-  color: #666;
-  border: 1px solid #e0e0e0;
-  transition: all 0.3s ease;
+  color: #4a627a;
+  box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.05);
 }
 
-.specialty-item:hover {
-  border-color: #d4af37;
-  background: #fafaf8;
-}
-
-.specialty-item ion-icon {
+.specialty-item i {
   font-size: 1.5rem;
-  color: #d4af37;
+  color: #c97e3a;
   flex-shrink: 0;
 }
 
-.experience-section {
-  padding: 100px 20px;
-  background: white;
-}
-
+/* Experience */
 .experience-grid {
-  max-width: 1400px;
-  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2.5rem;
@@ -372,65 +358,46 @@ export default {
 .exp-card {
   background: white;
   padding: 3rem;
-  border-radius: 8px;
-  border: 1px solid #e0e0e0;
-  transition: all 0.3s ease;
+  border-radius: 32px;
+  box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s;
 }
 
 .exp-card:hover {
-  border-color: #d4af37;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 45px -12px rgba(201, 126, 58, 0.2);
 }
 
 .exp-card h4 {
   font-size: 1.3rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #1a2a3f;
   margin-bottom: 1rem;
 }
 
 .exp-card p {
   font-size: 0.95rem;
-  color: #666;
+  color: #4a627a;
   line-height: 1.7;
 }
 
+@media (max-width: 900px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+}
+
 @media (max-width: 768px) {
-  .about-hero h1 {
+  .hero h1 {
     font-size: 2rem;
-  }
-
-  .about-wrapper {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .intro-text h2 {
-    font-size: 1.6rem;
-  }
-
-  .intro-image {
-    height: 300px;
-  }
-
-  .mission-wrapper {
-    grid-template-columns: 1fr;
-  }
-
-  .section-header h2 {
-    font-size: 2rem;
-  }
-
-  .values-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .specialties-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .experience-grid {
-    grid-template-columns: 1fr;
   }
 }
 </style>
