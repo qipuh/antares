@@ -1,0 +1,110 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║              COMANDOS EXACTOS PARA ANTARES RESOURCES                      ║
+║                                                                            ║
+║              Copia y pega estos comandos en orden en la terminal           ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+PASO 1: Ir a la carpeta del proyecto
+═══════════════════════════════════════════════════════════════════════════════
+
+cd C:\laragon\www\antares
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PASO 2: Instalar dependencias NPM (si no están instaladas)
+═══════════════════════════════════════════════════════════════════════════════
+
+npm install
+
+
+═══════════════════════════════════════════════════════════════════════════════
+PASO 3: TERMINAL 1 - Iniciar Vite (Compilador Frontend)
+═══════════════════════════════════════════════════════════════════════════════
+
+npm run dev
+
+ℹ️  Deberías ver:
+   ✓ VITE v5.4.21  ready in XXX ms
+   ✓ Local:   http://localhost:5173/
+
+⚠️  NO CIERRES ESTA TERMINAL - DÉJALA CORRIENDO
+
+═══════════════════════════════════════════════════════════════════════════════
+PASO 4: TERMINAL 2 - Iniciar Laravel (Servidor Backend)
+═══════════════════════════════════════════════════════════════════════════════
+
+AÚN EN LA MISMA CARPETA C:\laragon\www\antares, abre OTRA terminal y ejecuta:
+
+php artisan serve
+
+ℹ️  Deberías ver:
+   INFO  Server running on http://localhost:8000
+
+⚠️  NO CIERRES ESTA TERMINAL - DÉJALA CORRIENDO
+
+═══════════════════════════════════════════════════════════════════════════════
+PASO 5: Abre en tu navegador
+═══════════════════════════════════════════════════════════════════════════════
+
+http://localhost:8000
+
+🎉 ¡Tu sitio web debería estar funcionando!
+
+═══════════════════════════════════════════════════════════════════════════════
+RESUMEN DE COMANDOS
+═══════════════════════════════════════════════════════════════════════════════
+
+Terminal 1 (Vite - Frontend):
+─────────────────────────────
+cd C:\laragon\www\antares
+npm run dev
+
+
+Terminal 2 (Laravel - Backend):
+───────────────────────────────
+cd C:\laragon\www\antares
+php artisan serve
+
+
+Navegador:
+──────────
+http://localhost:8000
+
+═══════════════════════════════════════════════════════════════════════════════
+SOLUCIONAR PROBLEMAS
+═══════════════════════════════════════════════════════════════════════════════
+
+Puerto 5173 ocupado:
+npm run dev -- --port 5174
+
+Puerto 8000 ocupado:
+php artisan serve --port 8001
+
+Ver versiones instaladas:
+npm -v
+node -v
+php -v
+composer -v
+
+Limpiar caché:
+npm cache clean --force
+
+Reinstalar dependencias:
+rm -r node_modules
+npm install
+
+═══════════════════════════════════════════════════════════════════════════════
+TECLAS IMPORTANTES
+═══════════════════════════════════════════════════════════════════════════════
+
+Ctrl+C          → Detener un servidor
+Ctrl+R o F5     → Refrescar navegador
+F12             → Abrir DevTools
+Ctrl+Shift+Delete → Limpiar caché del navegador
+
+═══════════════════════════════════════════════════════════════════════════════
+
+¡Listo! Sigue estos comandos en orden y funcionará. 🚀
