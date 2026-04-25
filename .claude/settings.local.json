@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init *)",
+      "Bash(git commit -m 'Initial commit: Antares Resources website with Laravel & Vue.js *)",
+      "Bash(git commit -m 'Add complete documentation and project structure guide *)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173/resources/js/app.js)",
+      "Bash(git commit -m 'Fix Vite configuration and setup development environment *)",
+      "Bash(git fsck *)",
+      "Bash(rm -rf .git)",
+      "Bash(git commit -m 'Initial commit: Complete Antares Resources website *)"
+    ]
+  }
+}
