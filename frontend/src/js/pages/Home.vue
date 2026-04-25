@@ -763,7 +763,7 @@ export default {
 }
 
 .team-intro p {
-  color: rgba(255, 255, 255, 0.9);
+  color: #4a627a;
   font-size: 1.1rem;
 }
 
@@ -774,16 +774,22 @@ export default {
 }
 
 .specialty-tag {
-  background: rgba(201, 126, 58, 0.15);
-  color: white;
+  background: rgba(201, 126, 58, 0.12);
+  color: #1a2a3f;
   padding: 1rem 1.5rem;
   border-radius: 12px;
-  border: 1px solid rgba(201, 126, 58, 0.3);
+  border: 1px solid rgba(201, 126, 58, 0.25);
   display: flex;
   align-items: center;
   gap: 0.75rem;
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.specialty-tag:hover {
+  background: rgba(201, 126, 58, 0.2);
+  border-color: rgba(201, 126, 58, 0.5);
 }
 
 .specialty-tag i {
