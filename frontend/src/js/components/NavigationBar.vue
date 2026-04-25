@@ -67,7 +67,6 @@ export default {
 .navbar.scrolled {
   background: linear-gradient(180deg, rgba(11, 28, 44, 0.95) 0%, rgba(11, 28, 44, 0.7) 50%, transparent 100%);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .gradient-bg {
