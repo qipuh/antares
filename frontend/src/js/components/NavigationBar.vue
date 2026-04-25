@@ -1,5 +1,5 @@
 <template>
-  <nav class="navbar gradient-bg">
+  <nav class="navbar">
     <div class="container">
       <nav class="nav-container">
         <RouterLink to="/" class="logo">
@@ -69,6 +69,7 @@ export default {
   align-items: center;
   padding: 20px 0;
   flex-wrap: wrap;
+  background: transparent !important;
 }
 
 .logo {
