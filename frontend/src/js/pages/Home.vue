@@ -171,7 +171,7 @@
     </section>
 
     <!-- Team Section -->
-    <section class="section section-dark">
+    <section class="section section-light team-section">
       <div class="container">
         <div class="section-header">
           <h2>Nuestro Equipo</h2>
@@ -214,7 +214,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="section section-dark">
+    <section class="section section-light faq-section">
       <div class="container">
         <div class="section-header">
           <h2>Preguntas Frecuentes</h2>
@@ -347,7 +347,7 @@ export default {
 }
 
 .section-dark {
-  background: #f0f4f8;
+  background: #f5f5f7;
 }
 
 .section-header {
@@ -743,6 +743,19 @@ export default {
   font-weight: 600;
 }
 
+/* Team Section */
+.team-section {
+  background: #f5f5f7;
+}
+
+.team-section .section-header h2 {
+  color: #1a2a3f;
+}
+
+.team-section .section-header p {
+  color: #4a627a;
+}
+
 /* Team */
 .team-intro {
   text-align: center;
@@ -827,6 +840,19 @@ export default {
   font-size: 0.85rem;
 }
 
+/* FAQ Section */
+.faq-section {
+  background: #f5f5f7;
+}
+
+.faq-section .section-header h2 {
+  color: #1a2a3f;
+}
+
+.faq-section .section-header p {
+  color: #4a627a;
+}
+
 /* FAQ */
 .faq-grid {
   display: grid;
@@ -835,20 +861,26 @@ export default {
 }
 
 .faq-item {
-  background: rgba(201, 126, 58, 0.1);
+  background: rgba(201, 126, 58, 0.08);
   padding: 2rem;
   border-radius: 16px;
-  border: 1px solid rgba(201, 126, 58, 0.2);
+  border: 1px solid rgba(201, 126, 58, 0.15);
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  background: rgba(201, 126, 58, 0.12);
+  border-color: rgba(201, 126, 58, 0.25);
 }
 
 .faq-item h4 {
-  color: white;
+  color: #1a2a3f;
   font-size: 1.1rem;
   margin-bottom: 1rem;
 }
 
 .faq-item p {
-  color: rgba(255, 255, 255, 0.85);
+  color: #4a627a;
   font-size: 0.95rem;
   line-height: 1.6;
 }
