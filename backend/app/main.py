@@ -38,9 +38,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Database configuration (will be set up later)
-# from app.database import engine, Base
-# Base.metadata.create_all(bind=engine)
+# Database configuration
+from app.database import engine, Base, SessionLocal
+from app import models
+Base.metadata.create_all(bind=engine)
+
+# Optional: Seed initial data if empty
+db = SessionLocal()
+if not db.query(models.Service).first():
+    from seed import seed_data
+    seed_data()
+db.close()
 
 # Include routers
 try:

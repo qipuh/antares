@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import path from 'path'
 
 export default defineConfig({
     plugins: [
@@ -12,6 +13,7 @@ export default defineConfig({
             },
         }),
     ],
+    publicDir: path.resolve(__dirname, '../public'),
     server: {
         host: 'localhost',
         port: 5173,

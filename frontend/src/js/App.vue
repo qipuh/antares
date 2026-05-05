@@ -1,20 +1,32 @@
 <template>
   <div id="app" class="app">
-    <NavigationBar />
+    <NavigationBar v-if="showPublicLayout" />
     <RouterView />
-    <FooterComponent />
+    <FooterComponent v-if="showPublicLayout" />
+    <ChatBot v-if="showPublicLayout" />
+    <ScrollToTop v-if="showPublicLayout" />
   </div>
 </template>
 
 <script>
 import NavigationBar from './components/NavigationBar.vue'
 import FooterComponent from './components/FooterComponent.vue'
+import ChatBot from './components/ChatBot.vue'
+import ScrollToTop from './components/ScrollToTop.vue'
 
 export default {
   name: 'App',
   components: {
     NavigationBar,
-    FooterComponent
+    FooterComponent,
+    ChatBot,
+    ScrollToTop
+  },
+  computed: {
+    showPublicLayout() {
+      const adminRoutes = ['/admin', '/login']
+      return !adminRoutes.some(route => this.$route.path.startsWith(route))
+    }
   }
 }
 </script>

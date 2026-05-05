@@ -3,7 +3,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4>ANTARES RESOURCES</h4>
+          <img src="/img/logo.png" alt="Antares Resources" class="footer-logo" />
           <p>Ingenieros Consultores<br>Especialistas en servicios de ingeniería, HSE y gestión social para proyectos mineros y energéticos.</p>
         </div>
         <div class="footer-col">
@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="copyright">
-        <p>© 2025 Antares Resources – Ingeniería que conecta con las personas y las empresas.</p>
+        <p>© 2026 Antares Resources – Ingeniería que conecta con las personas y las empresas.</p>
       </div>
     </div>
   </footer>
@@ -41,14 +41,14 @@ export default {
 }
 
 .container {
-  max-width: 1280px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 80px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 2rem;
   margin-bottom: 2rem;
 }
@@ -58,6 +58,15 @@ export default {
   margin-bottom: 1.2rem;
   font-size: 1.2rem;
   font-weight: 600;
+}
+
+.footer-logo {
+  height: 38px;
+  width: auto;
+  margin-bottom: 1.2rem;
+  display: block;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
 }
 
 .footer-col p, .footer-col a {
