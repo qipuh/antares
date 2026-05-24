@@ -3,41 +3,51 @@
     <div class="container">
       <nav class="nav-container">
         <RouterLink to="/" class="logo">
-          <img src="/img/logo2.png" alt="Antares Resources" class="logo-img" />
+          <img src="/img/logo3.png" alt="Antares Resources" class="logo-img" />
         </RouterLink>
 
-        <button class="mobile-menu-btn" @click="toggleMenu" :class="{ active: isMenuOpen }">
+        <button type="button" class="mobile-menu-btn" @click="toggleMenu" :class="{ active: isMenuOpen }" aria-label="Toggle menu">
           <span></span>
           <span></span>
           <span></span>
         </button>
 
         <div class="nav-links" :class="{ active: isMenuOpen }">
-          <RouterLink to="/" @click="closeMenu">Inicio</RouterLink>
-          
-          <div class="nav-item-dropdown">
-            <RouterLink to="/servicios" class="dropdown-trigger" @click="closeMenu">
-              Servicios <ion-icon name="chevron-down-outline" class="dropdown-icon"></ion-icon>
-            </RouterLink>
-            <div class="dropdown-menu">
-              <div class="dropdown-inner">
-                <RouterLink 
-                  v-for="service in services" 
-                  :key="service.id" 
-                  :to="`/servicios/${service.id}`" 
-                  class="dropdown-item"
-                  @click="closeMenu"
-                >
-                  <ion-icon :name="service.icon" class="item-icon"></ion-icon>
-                  <span>{{ service.title }}</span>
-                </RouterLink>
-              </div>
-            </div>
+          <div class="menu-header">
+            <img src="/img/logo2.png" alt="Antares Resources" class="menu-logo" />
+            <button class="menu-close-btn" @click="closeMenu" aria-label="Close menu">
+              ✕
+            </button>
           </div>
 
-          <RouterLink to="/nosotros" @click="closeMenu">Nosotros</RouterLink>
-          <RouterLink to="/proyectos" @click="closeMenu">Proyectos</RouterLink>
-          <RouterLink to="/contacto" class="nav-cta" @click="closeMenu">Contacto</RouterLink>
+          <div class="menu-content">
+            <RouterLink to="/" @click="closeMenu" class="menu-item">Inicio</RouterLink>
+
+            <div class="nav-item-dropdown" :class="{ open: openDropdown === 'services' }">
+              <a href="#" class="menu-item dropdown-trigger" @click="toggleDropdown">
+                Servicios
+                <span class="dropdown-icon">▼</span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="dropdown-inner">
+                  <RouterLink
+                    v-for="service in services"
+                    :key="service.id"
+                    :to="`/servicios/${service.id}`"
+                    class="dropdown-item"
+                    @click="closeMenu"
+                  >
+                    <span class="item-icon">{{ service.icon }}</span>
+                    <span>{{ service.title }}</span>
+                  </RouterLink>
+                </div>
+              </div>
+            </div>
+
+            <RouterLink to="/nosotros" @click="closeMenu" class="menu-item">Nosotros</RouterLink>
+            <RouterLink to="/proyectos" @click="closeMenu" class="menu-item">Proyectos</RouterLink>
+            <RouterLink to="/contacto" @click="closeMenu" class="menu-item">Contacto</RouterLink>
+          </div>
         </div>
       </nav>
     </div>
@@ -51,15 +61,16 @@ export default {
     return {
       isMenuOpen: false,
       isScrolled: false,
+      openDropdown: null,
       services: [
-        { id: 'ingenieria', title: 'Ingeniería Técnica', icon: 'construct-outline' },
-        { id: 'hse', title: 'Seguridad y Salud (HSE)', icon: 'shield-checkmark-outline' },
-        { id: 'riesgos', title: 'Gestión de Riesgos', icon: 'analytics-outline' },
-        { id: 'capacitacion', title: 'Capacitación', icon: 'school-outline' },
-        { id: 'gestion-social', title: 'Gestión Social', icon: 'people-circle-outline' },
-        { id: 'operaciones', title: 'Soporte Técnico', icon: 'hardware-chip-outline' },
-        { id: 'comercializacion', title: 'Comercialización', icon: 'cart-outline' },
-        { id: 'alianzas', title: 'Alianzas', icon: 'git-network-outline' }
+        { id: 'ingenieria', title: 'Ingeniería Técnica', icon: '→' },
+        { id: 'hse', title: 'Seguridad y Salud (HSE)', icon: '→' },
+        { id: 'riesgos', title: 'Gestión de Riesgos', icon: '→' },
+        { id: 'capacitacion', title: 'Capacitación', icon: '→' },
+        { id: 'gestion-social', title: 'Gestión Social', icon: '→' },
+        { id: 'operaciones', title: 'Soporte Técnico', icon: '→' },
+        { id: 'comercializacion', title: 'Comercialización', icon: '→' },
+        { id: 'alianzas', title: 'Alianzas', icon: '→' }
       ]
     }
   },
@@ -71,10 +82,16 @@ export default {
   },
   methods: {
     toggleMenu() {
+      console.log('Menu toggled. isMenuOpen:', !this.isMenuOpen)
       this.isMenuOpen = !this.isMenuOpen
     },
     closeMenu() {
       this.isMenuOpen = false
+      this.openDropdown = null
+    },
+    toggleDropdown(e) {
+      e.preventDefault()
+      this.openDropdown = this.openDropdown === 'services' ? null : 'services'
     },
     handleScroll() {
       this.isScrolled = window.scrollY > 50
@@ -88,7 +105,9 @@ export default {
   position: fixed;
   top: 0;
   z-index: 1000;
-  width: 100%;
+  width: 100vw;
+  left: 0;
+  right: 0;
   background: transparent;
   backdrop-filter: none;
   border-bottom: none;
@@ -103,7 +122,7 @@ export default {
 }
 
 .gradient-bg {
-  background: linear-gradient(135deg, #0b1c2c 0%, #12344d 100%);
+  background: linear-gradient(135deg, #00327a 0%, #12344d 100%);
 }
 
 .container {
@@ -154,7 +173,90 @@ export default {
 
 @media (min-width: 768px) {
   .nav-links {
-    display: flex;
+    display: flex !important;
+    position: static !important;
+    visibility: visible !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    z-index: auto !important;
+  }
+
+  .menu-header {
+    display: none !important;
+  }
+
+  .menu-content {
+    display: flex !important;
+    flex-direction: row !important;
+    padding: 0 !important;
+    gap: 2rem !important;
+  }
+
+  .menu-item {
+    padding: 0 !important;
+    border-bottom: none !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-size: 1rem !important;
+  }
+
+  .dropdown-trigger {
+    padding: 0 !important;
+    border-bottom: none !important;
+  }
+
+  .dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(10px) !important;
+    width: 280px !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+    padding-top: 15px !important;
+    display: block !important;
+  }
+
+  .nav-item-dropdown:hover .dropdown-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateX(-50%) translateY(0) !important;
+  }
+
+  .dropdown-inner {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    border: 1px solid #e8edf4 !important;
+  }
+
+  .dropdown-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 12px 20px !important;
+    color: #1a2a3f !important;
+    text-shadow: none !important;
+    font-size: 0.9rem !important;
+    text-align: left !important;
+    transition: all 0.2s ease !important;
+    border-bottom: none !important;
+  }
+
+  .dropdown-item:hover {
+    background: #f8fafc !important;
+    color: #1d4ed8 !important;
+    padding-left: 25px !important;
+  }
+
+  .item-icon {
+    font-size: 1.2rem !important;
+    color: #1d4ed8 !important;
   }
 }
 
@@ -166,8 +268,10 @@ export default {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-.navbar.scrolled .nav-links a {
-  color: #1a2a3f;
+.navbar.scrolled .nav-links a,
+.navbar.scrolled .menu-item,
+.navbar.scrolled .dropdown-trigger {
+  color: #083581 !important;
   text-shadow: none;
 }
 
@@ -291,12 +395,18 @@ export default {
   width: 30px;
   height: 30px;
   justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+  opacity: 0.7;
+  transform: scale(1.1);
 }
 
 .mobile-menu-btn span {
   width: 24px;
   height: 2.5px;
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.95);
   border-radius: 1px;
   transition: all 0.3s ease;
 }
@@ -313,6 +423,14 @@ export default {
   transform: rotate(-45deg) translate(7px, -7px);
 }
 
+.navbar.scrolled .mobile-menu-btn span {
+  background-color: rgba(26, 42, 63, 0.85);
+}
+
+.navbar.scrolled .mobile-menu-btn:hover {
+  opacity: 0.7;
+}
+
 @media (min-width: 768px) {
   .mobile-menu-btn {
     display: none;
@@ -321,62 +439,177 @@ export default {
 
 @media (max-width: 767px) {
   .nav-links {
+    display: flex !important;
     position: fixed;
-    top: 70px;
+    top: 0;
     left: 0;
     right: 0;
-    background-color: rgba(11, 28, 44, 0.95);
-    backdrop-filter: blur(10px);
+    bottom: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: #00327a !important;
     flex-direction: column;
-    padding: 20px;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    gap: 1rem;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: translateX(100%);
+    overflow-y: auto;
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 998;
+    gap: 0 !important;
+    visibility: hidden;
   }
 
   .nav-links.active {
-    max-height: 400px;
+    transform: translateX(0);
+    visibility: visible;
   }
 
-  .nav-links a {
-    padding: 12px 0;
-    width: 100%;
-    text-align: center;
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background: #001f4d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .menu-logo {
+    height: 40px;
+    width: auto;
+    filter: brightness(0) invert(1);
+  }
+
+  .menu-close-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+  }
+
+  .menu-item {
+    padding: 16px 25px;
+    color: rgba(255, 255, 255, 0.95) !important;
+    text-shadow: none !important;
+    font-weight: 500;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+    text-align: left !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    background: transparent;
+  }
+
+  .menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff !important;
   }
 
   .nav-item-dropdown {
     width: 100%;
-    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dropdown-trigger {
+    padding: 16px 25px !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+    font-weight: 500 !important;
+    font-size: 1rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    text-decoration: none !important;
+    background: transparent !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .dropdown-trigger:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff !important;
+  }
+
+  .dropdown-icon {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+    color: rgba(255, 255, 255, 0.6);
+    margin-left: 10px;
+  }
+
+  .nav-item-dropdown.open .dropdown-icon {
+    transform: rotate(180deg);
   }
 
   .dropdown-menu {
-    position: static;
-    transform: none;
-    width: 100%;
-    opacity: 1;
-    visibility: visible;
-    box-shadow: none;
-    background: transparent;
-    padding-top: 0;
-    display: none; /* Hide on mobile by default, or show as accordion */
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    box-shadow: none !important;
+    background: rgba(0, 0, 0, 0.3) !important;
+    padding: 0 !important;
+    display: none !important;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    margin: 0 !important;
   }
 
-  .nav-item-dropdown:hover .dropdown-menu {
-    display: block;
-    transform: none;
+  .nav-item-dropdown.open .dropdown-menu {
+    display: block !important;
+    max-height: 600px;
   }
 
   .dropdown-inner {
     border: none;
-    background: rgba(255, 255, 255, 0.05);
-    margin-top: 5px;
+    background: rgba(0, 0, 0, 0.3);
+    margin: 0;
+    padding: 0;
   }
 
   .dropdown-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    justify-content: flex-start !important;
+    padding: 14px 25px 14px 50px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    text-decoration: none !important;
+    font-size: 0.95rem;
+    font-weight: 400;
+    transition: all 0.2s ease !important;
+    background: transparent !important;
+  }
+
+  .dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+  }
+
+  .item-icon {
+    font-size: 1.2rem !important;
     color: rgba(255, 255, 255, 0.8) !important;
-    justify-content: center;
+    flex-shrink: 0;
   }
 }
 </style>

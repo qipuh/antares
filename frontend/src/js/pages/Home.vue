@@ -1,7 +1,11 @@
 <template>
   <main class="home">
     <!-- Hero Section -->
-    <section class="hero-dark" style="background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1600&auto=format');">
+    <section class="hero-dark">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto">
+        <source src="/vid/bg.mp4" type="video/mp4">
+        Tu navegador no soporta videos HTML5.
+      </video>
       <div class="hero-overlay"></div>
       <div class="container hero-container">
         <div class="hero-grid">
@@ -15,7 +19,7 @@
             </div>
           </div>
           
-          <div class="hero-video-wrapper">
+          <!--div class="hero-video-wrapper">
             <div class="video-thumbnail-container" @click="isVideoModalOpen = true">
               <div class="video-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1578319439584-104c94d37305?w=800&auto=format');">
                 <div class="play-button">
@@ -28,9 +32,9 @@
                   <ion-icon name="arrow-forward-outline" class="caption-arrow"></ion-icon>
                 </div>
                 <span class="caption-subtitle">Ver video corporativo</span>
-              </div>
+              </di>
             </div>
-          </div>
+          </div-->
         </div>
       </div>
 
@@ -91,15 +95,20 @@
 
     <!-- Services Overview -->
     <section class="section services-bento-section">
-      <div class="container">
+      <div class="services-video-banner">
+        <video autoplay muted loop playsinline preload="auto">
+          <source src="/vid/servicios.mov" type="video/mp4">
+        </video>
+        <div class="services-video-overlay">
+          <span class="services-label">Lo que hacemos</span>
+          <h2 class="services-bento-title">Nuestros Servicios</h2>
+        </div>
         <div class="services-bento-header">
-          <div>
-            <span class="services-label">Lo que hacemos</span>
-            <h2 class="services-bento-title">Nuestros Servicios</h2>
-          </div>
+          <div></div>
           <RouterLink to="/servicios" class="btn btn-outline-blue services-cta-btn">Ver todos <ion-icon name="arrow-forward-outline"></ion-icon></RouterLink>
         </div>
-
+      </div>
+      <div class="container">
         <div class="bento-grid">
           <RouterLink :to="`/servicios#${mainServices[0].id}`" class="bento-card bento-wide bento-dark">
             <span class="bento-num">01</span>
@@ -301,7 +310,7 @@
 
 
     <!-- Testimonials Section -->
-    <section class="testimonials-section-v2">
+    <!--section class="testimonials-section-v2">
       <div class="testimonials-pattern"></div>
       <div class="container">
         <div class="section-header text-center">
@@ -335,7 +344,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </section-->
 
     <!-- FAQ Section -->
     <section class="faq-section-v2">
@@ -614,8 +623,16 @@ export default {
   min-height: 90vh;
   display: flex;
   align-items: center;
-  background-size: cover;
-  background-position: center;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
 }
 
 .hero-overlay {
@@ -920,6 +937,50 @@ export default {
 /* ── Services Bento Grid ─────────────────────────────── */
 .services-bento-section {
   background: #f8fafc;
+  padding-top: 0;
+}
+
+.services-video-banner {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  margin-bottom: 3rem;
+  margin-top: 3rem;
+}
+
+.services-video-banner video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.services-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(11, 17, 33, 0.92) 0%, rgba(30, 58, 138, 0.8) 100%);
+  gap: 0.5rem;
+}
+
+.services-video-overlay .services-label {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.services-video-overlay .services-bento-title {
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
 }
 
 .services-bento-header {

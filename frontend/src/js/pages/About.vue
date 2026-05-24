@@ -32,10 +32,28 @@
           </div>
           <div class="intro-visual">
             <div class="visual-box">
-              <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&auto=format" alt="Ingeniería Antares" class="visual-img">
               <div class="visual-badge">
                 <ion-icon name="ribbon-outline"></ion-icon>
                 <span>Excelencia Certificada</span>
+              </div>
+              <div class="slider">
+                <div
+                  v-for="(slide, i) in slides"
+                  :key="i"
+                  class="slide"
+                  :class="{ active: currentSlide === i }"
+                >
+                  <img :src="slide.src" :alt="slide.alt" class="visual-img">
+                </div>
+                <div class="slider-bullets">
+                  <button
+                    v-for="(slide, i) in slides"
+                    :key="i"
+                    class="bullet"
+                    :class="{ active: currentSlide === i }"
+                    @click="goTo(i)"
+                  ></button>
+                </div>
               </div>
             </div>
           </div>
@@ -146,6 +164,13 @@ export default {
   name: 'About',
   data() {
     return {
+      currentSlide: 0,
+      sliderTimer: null,
+      slides: [
+        { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&auto=format', alt: 'Ingeniería Antares' },
+        { src: '/img/nosotros/nosotros1.jpeg', alt: 'Equipo Antares en campo' },
+        { src: '/img/nosotros/nosotros2.jpeg', alt: 'Operaciones Antares' },
+      ],
       values: [
         {
           id: 1,
@@ -182,6 +207,24 @@ export default {
         'Capacitación Especializada',
         'Supervisión de Obras'
       ]
+    }
+  },
+  mounted() {
+    this.startSlider()
+  },
+  beforeUnmount() {
+    clearInterval(this.sliderTimer)
+  },
+  methods: {
+    startSlider() {
+      this.sliderTimer = setInterval(() => {
+        this.currentSlide = (this.currentSlide + 1) % this.slides.length
+      }, 2000)
+    },
+    goTo(i) {
+      this.currentSlide = i
+      clearInterval(this.sliderTimer)
+      this.startSlider()
     }
   }
 }
@@ -309,7 +352,7 @@ export default {
 .visual-box {
   position: relative;
   border-radius: 32px;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
 }
 
@@ -321,15 +364,16 @@ export default {
 
 .visual-badge {
   position: absolute;
-  bottom: 2rem;
-  right: 2rem;
+  top: -30px;
+  right: -30px;
   background: #ffffff;
   padding: 1.25rem 1.5rem;
   border-radius: 20px;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 10;
 }
 
 .visual-badge ion-icon {
@@ -340,6 +384,58 @@ export default {
 .visual-badge span {
   font-weight: 700;
   color: #0f172a;
+}
+
+/* Slider */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide .visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider-bullets {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bullet.active {
+  background: #ffffff;
+  transform: scale(1.3);
 }
 
 /* Mission & Vision */
@@ -397,9 +493,22 @@ export default {
 /* Enfoque Section */
 .enfoque-section {
   position: relative;
-  background: linear-gradient(135deg, #060b18 0%, #0c1e3d 100%);
+  background: url('/img/nosotros/nosotros2.jpeg') center/cover no-repeat;
   padding: 120px 0;
   overflow: hidden;
+}
+
+.enfoque-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 11, 24, 0.88) 0%, rgba(12, 30, 61, 0.82) 100%);
+}
+
+.enfoque-section .container,
+.enfoque-section .process-glow {
+  position: relative;
+  z-index: 1;
 }
 
 .text-white { color: #ffffff !important; }

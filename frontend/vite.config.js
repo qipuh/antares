@@ -14,6 +14,9 @@ export default defineConfig({
         }),
     ],
     publicDir: path.resolve(__dirname, '../public'),
+    optimizeDeps: {
+        include: ['vue', 'vue-router']
+    },
     server: {
         host: 'localhost',
         port: 5173,
