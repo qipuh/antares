@@ -28,7 +28,26 @@
       "Bash(git reset *)",
       "Bash(git commit -m ' *)",
       "Bash(curl -s http://localhost:5174)",
-      "Bash(git remote *)"
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(ssh -o StrictHostKeyChecking=no root@38.250.161.113 \"uname -a\")",
+      "Bash(sshpass -p '4D4pptik@A1225' ssh -o StrictHostKeyChecking=no root@38.250.161.113 \"uname -a\")",
+      "PowerShell(ssh -o StrictHostKeyChecking=no -o PasswordAuthentication=yes root@38.250.161.113 \"uname -a\")",
+      "Bash(ssh-keygen -t rsa -N \"\" -f ~/.ssh/antares_key)",
+      "Read(//c/Users/Edwin/.ssh/**)",
+      "Bash(cat)",
+      "Bash(chmod +x /tmp/setup_antares.sh)",
+      "Read(//tmp/**)",
+      "Bash(apt-get update *)",
+      "Bash(apt-get install *)",
+      "Bash(brew install *)",
+      "Bash(copy-item -Path \"c:\\\\laragon\\\\www\\\\antares\\\\frontend\\\\node_modules\\\\ionicons\\\\dist\" -Destination \"c:\\\\laragon\\\\www\\\\antares\\\\frontend\\\\public\\\\ionicons\" -Recurse -Force)",
+      "Bash(rm -rf /var/www/antares/frontend/dist)",
+      "Bash(cp -r \"c:\\\\laragon\\\\www\\\\antares\\\\frontend\\\\dist\" /var/www/antares/frontend/)",
+      "Read(//var/www/antares/frontend/**)",
+      "Bash(sshpass -p \"4D4pptik@A1225\" scp -r \"c:\\\\laragon\\\\www\\\\antares\\\\frontend\\\\dist\" root@38.250.161.113:/var/www/antares/frontend/)",
+      "Bash(ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@38.250.161.113 \"ls -la /var/www/antares/frontend/\")",
+      "Bash(ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PubkeyAuthentication=no root@38.250.161.113 \"ls /var/www/antares/frontend/\")"
     ]
   }
 }

@@ -87,64 +87,64 @@ export default {
           id_num: 1,
           icon: 'construct-outline',
           title: 'Ingeniería y Consultoría Técnica',
-          image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&auto=format',
-          description: 'Desarrollo integral de proyectos de ingeniería en minería, energía e infraestructura.'
+          image: '/img/servicios/ingenieriayconsultoria.jpeg',
+          description: 'Diseño, desarrollo, evaluación y gestión de proyectos en los sectores minero, energético, hidrocarburos, construcción e infraestructura.'
         },
         {
           id: 'hse',
           id_num: 2,
           icon: 'shield-checkmark-outline',
-          title: 'Seguridad y Salud Ocupacional',
-          image: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=800&auto=format',
-          description: 'Sistemas de gestión HSE bajo estándares ISO 45001 e ISO 14001.'
+          title: 'Seguridad, Salud Ocupacional y Medio Ambiente',
+          image: '/img/servicios/seguridad-salud-ocupacional.jpeg',
+          description: 'Diseño, implementación y auditoría de sistemas de gestión HSE conforme a Ley 29783, DS 024 MEM, ISO 45001, ISO 14001 e ISO 9001.'
         },
         {
           id: 'riesgos',
           id_num: 3,
           icon: 'analytics-outline',
-          title: 'Gestión de Riesgos',
-          image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format',
-          description: 'Identificación y control de riesgos críticos mediante metodologías WRAC y HAZOP.'
+          title: 'Gestión de Riesgos y Cumplimiento Normativo',
+          image: '/img/servicios/gestionderiesgos.jpeg',
+          description: 'Elaboración de matrices IPERC, WRAC y HIRA; evaluación de riesgos críticos CRM; auditorías de cumplimiento normativo e investigación de incidentes.'
         },
         {
           id: 'capacitacion',
           id_num: 4,
           icon: 'school-outline',
           title: 'Capacitación y Entrenamiento',
-          image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&auto=format',
-          description: 'Programas de certificación técnica y seguridad para elevar estándares operativos.'
+          image: '/img/servicios/capacitacionyentrenamiento.jpeg',
+          description: 'Certificación de personal en HSE, tareas de alto riesgo, HAZOP, Bow Tie Analysis (BTA) y Critical Risk Management CRM.'
         },
         {
           id: 'gestion-social',
           id_num: 5,
           icon: 'people-circle-outline',
-          title: 'Gestión Social y Sostenibilidad',
+          title: 'Gestión Social, Relacionamiento Comunitario y Sostenibilidad',
           image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&auto=format',
-          description: 'Relacionamiento comunitario y estrategias de valor compartido para proyectos sostenibles.'
+          description: 'Consultoría en gestión de riesgos sociales, relacionamiento comunitario, gestión de stakeholders y programas de inversión social.'
         },
         {
           id: 'operaciones',
           id_num: 6,
           icon: 'hardware-chip-outline',
-          title: 'Operaciones Especiales',
-          image: 'https://images.unsplash.com/photo-1581092162384-8987c1d64718?w=800&auto=format',
-          description: 'Aseguramiento operacional y asesoría técnica en prospección y aeronáutica.'
+          title: 'Operaciones Especiales y Soporte Técnico',
+          image: '/img/servicios/operacionesespeciales.jpeg',
+          description: 'Asesoría en prospección y exploración minera, perforación Core y RC, gestión aeronáutica, campamentos Fly Camp y proyectos EPCM.'
         },
         {
           id: 'comercializacion',
           id_num: 7,
           icon: 'cart-outline',
-          title: 'Tecnología Aplicada',
-          image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format',
-          description: 'Representación y suministro de tecnología avanzada y software especializado.'
+          title: 'Comercialización y Tecnología',
+          image: '/img/servicios/comercializacionyteconologia.jpeg',
+          description: 'Comercialización, alquiler y representación de equipos, herramientas, software y soluciones digitales vinculadas a ingeniería, HSE y sostenibilidad.'
         },
         {
           id: 'alianzas',
           id_num: 8,
           icon: 'git-network-outline',
-          title: 'Alianzas Estratégicas',
-          image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&auto=format',
-          description: 'Red global de partners para soluciones de clase mundial en minería y energía.'
+          title: 'Alianzas y Contratación',
+          image: '/img/servicios/alinzasycontratacion.jpeg',
+          description: 'Contratos y alianzas estratégicas con Kunan Solutions, Kennedy Exploraciones y All Star Mining de Canadá para soluciones de clase mundial.'
         }
       ]
     }

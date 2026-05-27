@@ -1,9 +1,9 @@
 <template>
   <main class="service-detail-page" v-if="service">
     <!-- Hero Section -->
-    <section class="service-hero-v3">
-      <div class="process-glow"></div>
-      <div class="container">
+    <section class="service-hero-v3" :style="{ backgroundImage: `url(${service.image})` }">
+      <div class="hero-img-overlay"></div>
+      <div class="container hero-container-v3">
         <RouterLink to="/servicios" class="back-link-v2">
           <ion-icon name="arrow-back-outline"></ion-icon>
           Volver a Servicios
@@ -15,6 +15,7 @@
           <div class="hero-text-v2">
             <span class="service-tag">Especialidad Antares</span>
             <h1 class="service-title-v2">{{ service.title }}</h1>
+            <p class="hero-desc-v2">{{ service.description }}</p>
           </div>
         </div>
       </div>
@@ -125,65 +126,259 @@ export default {
         'ingenieria': {
           id: 'ingenieria',
           icon: 'construct-outline',
+          image: '/img/servicios/ingenieriayconsultoria.jpeg',
           title: 'Ingeniería y Consultoría Técnica',
-          description: 'Diseño, desarrollo y gestión de proyectos de ingeniería en minería, energía e infraestructura.',
-          longDescription: 'Ofrecemos soluciones de ingeniería de vanguardia, desde el diseño conceptual hasta la supervisión de la ejecución. Nuestro enfoque multidisplinario nos permite abordar desafíos técnicos complejos en sectores críticos como minería y energía.',
+          description: 'Diseño, desarrollo, evaluación y gestión de proyectos de ingeniería en los sectores minero, energético, hidrocarburos, construcción, industria, infraestructura y afines.',
+          longDescription: 'Diseño, desarrollo, evaluación y gestión de proyectos de ingeniería en los sectores minero, energético, hidrocarburos, construcción, industria, infraestructura y afines, en todas sus distintas etapas, incluyendo estudios técnicos, planeamiento, supervisión, control de calidad, evaluación de riesgos y gerenciamiento de proyectos.',
           features: [
-            { title: 'Ingeniería de Detalle', desc: 'Desarrollo exhaustivo de planos, especificaciones y cronogramas de obra.' },
-            { title: 'Estudios de Factibilidad', desc: 'Análisis técnico-económico riguroso para asegurar el retorno de inversión.' },
-            { title: 'Supervisión de Obra', desc: 'Control de calidad y cumplimiento de plazos en terreno con personal senior.' }
+            { title: 'Estudios Técnicos y Planeamiento', desc: 'Análisis de factibilidad, ingeniería conceptual, básica y de detalle para proyectos de gran escala.' },
+            { title: 'Supervisión y Control de Calidad', desc: 'Control riguroso del cumplimiento de especificaciones técnicas, plazos y presupuestos en campo.' },
+            { title: 'Evaluación de Riesgos Técnicos', desc: 'Identificación y gestión de riesgos en cada etapa del ciclo de vida del proyecto.' },
+            { title: 'Gerenciamiento de Proyectos', desc: 'Gestión integral bajo metodologías EPCM para proyectos mineros, energéticos e industriales.' }
           ],
           benefits: [
-            'Optimización de costos operativos.',
+            'Diagnósticos rápidos y precisos del desempeño.',
+            'Optimización de tiempos y costos operativos.',
             'Cumplimiento de estándares internacionales.',
-            'Reducción de riesgos técnicos.',
-            'Acompañamiento en todo el ciclo de vida.'
+            'Acompañamiento en todo el ciclo de vida del proyecto.'
           ],
           steps: [
-            { title: 'Diagnóstico', desc: 'Evaluación inicial de necesidades y levantamiento de información en campo.' },
-            { title: 'Diseño', desc: 'Elaboración de la propuesta técnica y modelado de soluciones.' },
-            { title: 'Ejecución', desc: 'Supervisión directa y gestión de recursos para cumplir el cronograma.' },
-            { title: 'Validación', desc: 'Auditoría final y entrega de informes de cumplimiento técnico.' }
+            { title: 'Diagnóstico Inicial', desc: 'Evaluación técnica de necesidades y levantamiento de información en campo.' },
+            { title: 'Diseño y Planeamiento', desc: 'Elaboración de propuesta técnica, cronograma y presupuesto.' },
+            { title: 'Ejecución y Supervisión', desc: 'Gestión en terreno con personal senior y control de avance.' },
+            { title: 'Validación y Cierre', desc: 'Auditoría final, informes de cumplimiento y entrega de documentación.' }
           ],
           relatedProjects: [
-            { id: 1, title: 'Supervisión Mina Cobre', image: 'https://images.unsplash.com/photo-1578319439584-104c94d37305?w=400&auto=format' },
-            { id: 4, title: 'Diseño Fly Camp', image: 'https://images.unsplash.com/photo-1541888946425-d81bb19480c5?w=400&auto=format' }
+            { id: 1, title: 'Supervisión Mina Cobre', image: '/img/servicios/operacionesespeciales.jpeg' },
+            { id: 4, title: 'Gestión de Riesgos Técnicos', image: '/img/servicios/gestionderiesgos.jpeg' }
           ]
         },
         'hse': {
           id: 'hse',
           icon: 'shield-checkmark-outline',
-          title: 'Seguridad y Salud Ocupacional (HSE)',
-          description: 'Diseño e implementación de sistemas de gestión HSE bajo normas internacionales ISO.',
-          longDescription: 'Transformamos la cultura de seguridad de su organización. Implementamos sistemas de gestión robustos que no solo cumplen con la ley, sino que protegen el activo más valioso: la vida y salud de sus colaboradores.',
+          image: '/img/servicios/seguridad-salud-ocupacional.jpeg',
+          title: 'Seguridad, Salud Ocupacional y Medio Ambiente',
+          description: 'Diseño, implementación, evaluación, auditoría y mejora de sistemas de gestión HSE conforme a normas nacionales e internacionales.',
+          longDescription: 'Diseño, implementación, evaluación, auditoría y mejora de sistemas de gestión de Seguridad y Salud en el Trabajo, Medio Ambiente y Calidad, conforme a normas nacionales Ley 29783 TR, DS 024 MEM e internacionales tales como ISO 45001, ISO 14001, ISO 9001 u otras aplicables; así como la supervisión técnica y supervisión HSE en campo y gabinete.',
           features: [
-            { title: 'Sistemas ISO 45001', desc: 'Implementación completa y preparación para certificación internacional.' },
-            { title: 'Auditorías HSE', desc: 'Evaluación objetiva del cumplimiento de estándares de seguridad.' },
-            { title: 'Prevención de Riesgos', desc: 'Identificación de peligros y evaluación de riesgos críticos (IPERC).' }
+            { title: 'ISO 45001 / ISO 14001 / ISO 9001', desc: 'Implementación y preparación para certificación en normas internacionales de gestión.' },
+            { title: 'Cumplimiento Ley 29783 y DS 024 MEM', desc: 'Adecuación normativa al marco legal peruano para sectores minero e industrial.' },
+            { title: 'Supervisión HSE en Campo', desc: 'Personal especializado para supervisión técnica y HSE en terreno y gabinete.' },
+            { title: 'Auditorías de Sistema de Gestión', desc: 'Evaluación objetiva del cumplimiento de estándares internacionales y legales.' }
           ],
           benefits: [
-            'Cero accidentes con tiempo perdido.',
-            'Cultura preventiva sólida.',
-            'Cumplimiento legal garantizado.',
-            'Mejora del clima laboral.'
+            'Protección de la vida y salud de los colaboradores.',
+            'Cultura preventiva de cero riesgos.',
+            'Cumplimiento legal y normativo garantizado.',
+            'Reducción de incidentes y accidentes en operaciones.'
           ],
           steps: [
-            { title: 'Línea Base', desc: 'Evaluación del estado actual de la seguridad en la organización.' },
-            { title: 'Planeamiento', desc: 'Definición de objetivos y elaboración del Plan Anual de Seguridad.' },
-            { title: 'Entrenamiento', desc: 'Capacitación intensiva del personal en protocolos críticos.' },
-            { title: 'Mejora Continua', desc: 'Seguimiento de KPIs y ajustes preventivos basados en data.' }
+            { title: 'Línea Base HSE', desc: 'Diagnóstico del estado actual de seguridad y medio ambiente en la organización.' },
+            { title: 'Diseño del Sistema', desc: 'Elaboración de políticas, procedimientos y plan anual de seguridad.' },
+            { title: 'Implementación', desc: 'Despliegue del sistema HSE con capacitación y acompañamiento en campo.' },
+            { title: 'Auditoría y Mejora Continua', desc: 'Seguimiento de indicadores y ajustes preventivos basados en evidencia.' }
           ],
           relatedProjects: [
-            { id: 2, title: 'Implementación ISO 45001', image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&auto=format' },
-            { id: 6, title: 'Monitoreo Ambiental', image: 'https://images.unsplash.com/photo-1532187875605-18382124b42b?w=400&auto=format' }
+            { id: 2, title: 'Implementación ISO 45001', image: '/img/servicios/seguridad-salud-ocupacional.jpeg' },
+            { id: 6, title: 'Gestión de Riesgos HSE', image: '/img/servicios/gestionderiesgos.jpeg' }
+          ]
+        },
+        'riesgos': {
+          id: 'riesgos',
+          icon: 'analytics-outline',
+          image: '/img/servicios/gestionderiesgos.jpeg',
+          title: 'Gestión de Riesgos y Cumplimiento Normativo',
+          description: 'Elaboración de matrices IPERC, WRAC y HIRA; evaluación de riesgos críticos CRM; auditorías de cumplimiento normativo e investigación de incidentes.',
+          longDescription: 'Elaboración, implementación y seguimiento de planes HSE; matrices IPERC, WRAC, HIRA; evaluación de riesgos críticos (CRM); controles operacionales; monitoreo ambiental y ocupacional; auditorías internas, externas, legales y de cumplimiento normativo, sistemas ISO, ICMM; investigaciones de incidentes y accidentes; e informes técnicos especializados.',
+          features: [
+            { title: 'Matrices IPERC, WRAC y HIRA', desc: 'Identificación, evaluación y control de peligros críticos bajo metodologías probadas.' },
+            { title: 'Critical Risk Management (CRM)', desc: 'Evaluación y gestión de riesgos críticos con enfoque en controles operacionales.' },
+            { title: 'Monitoreo Ambiental y Ocupacional', desc: 'Medición de agentes físicos, químicos y biológicos conforme a normativa vigente.' },
+            { title: 'Investigación de Incidentes', desc: 'Análisis de causas raíz y elaboración de informes técnicos con planes de acción.' }
+          ],
+          benefits: [
+            'Identificación temprana de riesgos críticos.',
+            'Reducción de pérdidas por incidentes y accidentes.',
+            'Cumplimiento de sistemas ISO e ICMM.',
+            'Informes técnicos especializados para la gerencia.'
+          ],
+          steps: [
+            { title: 'Mapeo de Riesgos', desc: 'Identificación de peligros y evaluación inicial de riesgos en todas las áreas.' },
+            { title: 'Elaboración de Matrices', desc: 'Construcción de IPERC, WRAC y HIRA con participación del equipo operativo.' },
+            { title: 'Controles Operacionales', desc: 'Definición e implementación de barreras y controles para riesgos críticos.' },
+            { title: 'Auditoría y Reporte', desc: 'Auditorías de cumplimiento y elaboración de informes técnicos especializados.' }
+          ],
+          relatedProjects: [
+            { id: 3, title: 'Evaluación de Riesgos Mina', image: '/img/servicios/gestionderiesgos.jpeg' },
+            { id: 7, title: 'Auditoría HSE', image: '/img/servicios/seguridad-salud-ocupacional.jpeg' }
+          ]
+        },
+        'capacitacion': {
+          id: 'capacitacion',
+          icon: 'school-outline',
+          image: '/img/servicios/capacitacionyentrenamiento.jpeg',
+          title: 'Capacitación y Entrenamiento',
+          description: 'Certificación de personal en HSE, tareas de alto riesgo, metodologías FEL, HAZOP, Bow Tie Analysis y Critical Risk Management CRM.',
+          longDescription: 'Prestación de servicios de capacitación, entrenamiento y certificación de personal en seguridad, salud ocupacional, medio ambiente, gestión de riesgos y riesgos críticos, tareas de alto riesgo, respuesta a emergencias, gestión de crisis, metodología FEL, HAZOP, Bow Tie Analysis (BTA), Critical Risk Management CRM y materias relacionadas.',
+          features: [
+            { title: 'Certificación en HSE y Riesgos Críticos', desc: 'Programas certificados en gestión de riesgos, tareas de alto riesgo y respuesta a emergencias.' },
+            { title: 'HAZOP y Bow Tie Analysis (BTA)', desc: 'Formación en metodologías de análisis de peligros operacionales para industria y minería.' },
+            { title: 'Critical Risk Management (CRM)', desc: 'Entrenamiento práctico en identificación y control de riesgos críticos en terreno.' },
+            { title: 'Gestión de Crisis y Emergencias', desc: 'Simulacros y protocolos de respuesta para escenarios de crisis operacional.' }
+          ],
+          benefits: [
+            'Personal certificado bajo estándares internacionales.',
+            'Reducción de actos y condiciones inseguras.',
+            'Cultura de seguridad integrada en la operación.',
+            'Programas a medida por sector y nivel de riesgo.'
+          ],
+          steps: [
+            { title: 'Diagnóstico de Necesidades', desc: 'Evaluación del perfil de riesgo y brechas de competencia del personal.' },
+            { title: 'Diseño del Programa', desc: 'Elaboración de curricula a medida con metodologías teórico-prácticas.' },
+            { title: 'Ejecución y Certificación', desc: 'Dictado de cursos, talleres y simulacros con emisión de certificados.' },
+            { title: 'Evaluación de Impacto', desc: 'Medición de cambios en conducta y desempeño HSE post-capacitación.' }
+          ],
+          relatedProjects: [
+            { id: 5, title: 'Programa CRM Minería', image: '/img/servicios/capacitacionyentrenamiento.jpeg' },
+            { id: 8, title: 'Taller HAZOP Energía', image: '/img/servicios/operacionesespeciales.jpeg' }
+          ]
+        },
+        'gestion-social': {
+          id: 'gestion-social',
+          icon: 'people-circle-outline',
+          image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&auto=format',
+          title: 'Gestión Social, Relacionamiento Comunitario y Sostenibilidad',
+          description: 'Consultoría en gestión de riesgos sociales, relacionamiento comunitario, gestión de stakeholders, comunicación estratégica y programas de inversión social.',
+          longDescription: 'Prestación de servicios de consultoría en gestión social, gestión de riesgos sociales, mapeo de clima social, portabilidad y seguimiento en tiempos de crisis o convulsión social, relacionamiento comunitario, gestión de stakeholders, evaluación social, comunicación estratégica, prevención y gestión de conflictos sociales, programas de inversión social, sostenibilidad, responsabilidad social empresarial y acompañamiento social en proyectos de inversión pública y privada.',
+          features: [
+            { title: 'Relacionamiento Comunitario', desc: 'Estrategias de diálogo y gestión de expectativas con comunidades del área de influencia.' },
+            { title: 'Gestión de Stakeholders', desc: 'Mapeo, análisis y plan de relacionamiento con actores clave del entorno social.' },
+            { title: 'Prevención de Conflictos Sociales', desc: 'Mapeo de clima social y mecanismos de alerta temprana ante situaciones de tensión.' },
+            { title: 'Programas de Inversión Social', desc: 'Diseño e implementación de iniciativas de RSE y sostenibilidad con impacto comunitario.' }
+          ],
+          benefits: [
+            'Licencia social para operar asegurada.',
+            'Reducción de conflictos y paralizaciones.',
+            'Fortalecimiento de la reputación corporativa.',
+            'Acompañamiento en proyectos de inversión pública y privada.'
+          ],
+          steps: [
+            { title: 'Mapeo Social', desc: 'Identificación de actores, comunidades y riesgos sociales en el área de influencia.' },
+            { title: 'Plan de Relacionamiento', desc: 'Diseño de estrategia de comunicación y relacionamiento con stakeholders.' },
+            { title: 'Implementación', desc: 'Ejecución de actividades de diálogo, consulta e inversión social en campo.' },
+            { title: 'Monitoreo y Reporte', desc: 'Seguimiento de indicadores sociales e informes de sostenibilidad.' }
+          ],
+          relatedProjects: [
+            { id: 9, title: 'Gestión Social Proyecto Minero', image: '/img/servicios/ingenieriayconsultoria.jpeg' },
+            { id: 10, title: 'Plan de RSE Comunidades', image: '/img/servicios/operacionesespeciales.jpeg' }
+          ]
+        },
+        'operaciones': {
+          id: 'operaciones',
+          icon: 'hardware-chip-outline',
+          image: '/img/servicios/operacionesespeciales.jpeg',
+          title: 'Operaciones Especiales y Soporte Técnico',
+          description: 'Asesoría en prospección y exploración minera, perforación Core y RC, gestión aeronáutica, campamentos Fly Camp y proyectos EPCM.',
+          longDescription: 'Asesoría técnica en gestión de trabajos de prospección y exploración minera, trabajos de prospección geofísica, trabajos de perforación Core, RC y pozos de agua, transporte terrestre de pasajeros y mercancías, uso de aeronaves de ala fija y rotatoria para transporte de pasajeros y carga, evaluaciones de riesgos aeronáuticos, proyectos Greenfield y Brownfield, instalación y desinstalación de campamentos Fly Camps y temporales, evaluaciones y auditorias de campamentos en uso, auditorías de sistemas de gestión de seguridad operacional (SMS), aseguramiento operacional y tramitación de permisos vinculados al uso de aeronaves en proyectos de exploración y actividades afines, supervisión en paradas de planta y procesos, EPCM.',
+          features: [
+            { title: 'Exploración Minera y Geofísica', desc: 'Supervisión técnica en trabajos de prospección geofísica, perforación Core, RC y pozos de agua.' },
+            { title: 'Gestión Aeronáutica', desc: 'Evaluaciones de riesgo aeronáutico, auditorías SMS y tramitación de permisos para aeronaves.' },
+            { title: 'Campamentos Fly Camp', desc: 'Instalación, desinstalación y auditoría de campamentos en zonas de difícil acceso.' },
+            { title: 'Supervisión en Paradas de Planta y EPCM', desc: 'Soporte técnico especializado en paradas programadas y gerenciamiento EPCM.' }
+          ],
+          benefits: [
+            'Soporte técnico especializado en zonas remotas.',
+            'Reducción de tiempos muertos en operaciones críticas.',
+            'Gestión integral de permisos y autorizaciones.',
+            'Cobertura en proyectos Greenfield y Brownfield.'
+          ],
+          steps: [
+            { title: 'Planificación Operativa', desc: 'Definición de alcance, recursos y cronograma de operaciones especiales.' },
+            { title: 'Movilización', desc: 'Despliegue de personal técnico y equipos a zonas de operación.' },
+            { title: 'Ejecución y Supervisión', desc: 'Asesoría técnica y supervisión en campo durante toda la operación.' },
+            { title: 'Informe y Cierre', desc: 'Elaboración de informes técnicos y gestión del cierre operativo.' }
+          ],
+          relatedProjects: [
+            { id: 4, title: 'Fly Camp Sierra Central', image: '/img/servicios/operacionesespeciales.jpeg' },
+            { id: 11, title: 'Perforación Core RC', image: '/img/servicios/ingenieriayconsultoria.jpeg' }
+          ]
+        },
+        'comercializacion': {
+          id: 'comercializacion',
+          icon: 'cart-outline',
+          image: '/img/servicios/comercializacionyteconologia.jpeg',
+          title: 'Comercialización y Tecnología',
+          description: 'Comercialización, alquiler y representación de equipos, herramientas, tecnología, software y soluciones digitales vinculadas a ingeniería, HSE y sostenibilidad.',
+          longDescription: 'Comercialización, importación, exportación, alquiler y representación de equipos, herramientas, tecnología, software y soluciones digitales vinculadas a ingeniería, HSE, gestión social y sostenibilidad.',
+          features: [
+            { title: 'Representación de Equipos Especializados', desc: 'Acceso a equipos de última generación para exploración, monitoreo y operaciones industriales.' },
+            { title: 'Software HSE y Gestión Social', desc: 'Soluciones digitales para gestión de incidentes, reporting y cumplimiento normativo.' },
+            { title: 'Importación y Exportación', desc: 'Gestión de procesos aduaneros y logística internacional para equipos especializados.' },
+            { title: 'Alquiler de Tecnología', desc: 'Modalidad de alquiler flexible para proyectos con plazos definidos.' }
+          ],
+          benefits: [
+            'Acceso a tecnología de última generación.',
+            'Reducción de CAPEX mediante modalidad de alquiler.',
+            'Soporte técnico postventa especializado.',
+            'Soluciones digitales integradas al ecosistema HSE.'
+          ],
+          steps: [
+            { title: 'Levantamiento de Necesidades', desc: 'Identificación de requerimientos técnicos y de tecnología del cliente.' },
+            { title: 'Propuesta Comercial', desc: 'Presentación de opciones de compra, alquiler o representación.' },
+            { title: 'Suministro e Implementación', desc: 'Entrega, instalación y puesta en marcha de equipos y software.' },
+            { title: 'Soporte y Mantenimiento', desc: 'Acompañamiento técnico y mantenimiento preventivo durante la operación.' }
+          ],
+          relatedProjects: [
+            { id: 12, title: 'Software HSE Minería', image: '/img/servicios/comercializacionyteconologia.jpeg' },
+            { id: 13, title: 'Equipos de Monitoreo', image: '/img/servicios/operacionesespeciales.jpeg' }
+          ]
+        },
+        'alianzas': {
+          id: 'alianzas',
+          icon: 'git-network-outline',
+          image: '/img/servicios/alinzasycontratacion.jpeg',
+          title: 'Alianzas y Contratación',
+          description: 'Contratos y alianzas estratégicas con personas naturales o jurídicas, nacionales o extranjeras, para el cumplimiento del objeto social de Antares Resources.',
+          longDescription: 'Celebración de contratos, convenios y alianzas estratégicas con personas naturales o jurídicas, públicas o privadas, nacionales o extranjeras, para el cumplimiento de su objeto social. Antares Resources tiene alianzas estratégicas con empresas como Kunan Solutions para los temas de relacionamiento comunitario en Perú, con Kennedy Exploraciones para perforación y exploración minera y All Star Mining de Canadá. La sociedad podrá realizar toda actividad conexa, complementaria o necesaria, que contribuya directa o indirectamente al cumplimiento de su objeto social.',
+          features: [
+            { title: 'Kunan Solutions', desc: 'Alianza estratégica para servicios de relacionamiento comunitario y gestión social en Perú.' },
+            { title: 'Kennedy Exploraciones', desc: 'Socio estratégico para trabajos de perforación y exploración minera en la región.' },
+            { title: 'All Star Mining – Canadá', desc: 'Alianza internacional para proyectos de exploración y operaciones mineras de clase mundial.' },
+            { title: 'Convenios Institucionales', desc: 'Contratos con entidades públicas y privadas para proyectos de inversión y consultoría.' }
+          ],
+          benefits: [
+            'Red de socios con experiencia regional e internacional.',
+            'Capacidad ampliada para proyectos de gran escala.',
+            'Acceso a know-how y tecnología de clase mundial.',
+            'Respaldo de aliados especializados por sector.'
+          ],
+          steps: [
+            { title: 'Identificación de Socios', desc: 'Evaluación técnica y comercial de potenciales aliados estratégicos.' },
+            { title: 'Negociación y Due Diligence', desc: 'Proceso de negociación, análisis legal y alineamiento de objetivos.' },
+            { title: 'Formalización', desc: 'Suscripción de contratos, convenios o acuerdos de alianza estratégica.' },
+            { title: 'Gestión de la Alianza', desc: 'Coordinación operativa y seguimiento de compromisos de la alianza.' }
+          ],
+          relatedProjects: [
+            { id: 14, title: 'Proyecto con Kunan Solutions', image: '/img/servicios/alinzasycontratacion.jpeg' },
+            { id: 15, title: 'Exploración con All Star Mining', image: '/img/servicios/operacionesespeciales.jpeg' }
           ]
         }
       }
     }
   },
   mounted() {
-    const id = this.$route.params.id
-    this.service = this.servicesDB[id] || this.servicesDB['ingenieria'] // Fallback for demo
+    this.loadService()
+  },
+  watch: {
+    '$route.params.id'() {
+      this.loadService()
+    }
+  },
+  methods: {
+    loadService() {
+      const id = this.$route.params.id
+      this.service = this.servicesDB[id] || null
+    }
   }
 }
 </script>
@@ -202,36 +397,57 @@ export default {
 /* Hero */
 .service-hero-v3 {
   position: relative;
-  background: linear-gradient(135deg, #060b18 0%, #0c1e3d 100%);
-  padding: 120px 0 80px;
+  background-size: cover;
+  background-position: center;
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
   overflow: hidden;
 }
 
-.process-glow {
+.hero-img-overlay {
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: radial-gradient(circle at center, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 11, 24, 0.97) 0%, rgba(6, 11, 24, 0.55) 50%, rgba(6, 11, 24, 0.2) 100%);
+}
+
+.hero-container-v3 {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 80px;
+  padding-top: 120px;
+  width: 100%;
 }
 
 .back-link-v2 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #94a3b8;
+  color: rgba(255,255,255,0.7);
   text-decoration: none;
   font-weight: 600;
   margin-bottom: 3rem;
   transition: color 0.3s;
+  position: relative;
+  z-index: 1;
 }
 
 .back-link-v2:hover { color: #ffffff; }
 
 .hero-header-v2 {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   gap: 2.5rem;
   position: relative;
   z-index: 1;
+}
+
+.hero-desc-v2 {
+  color: rgba(255,255,255,0.75);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin-top: 1rem;
+  max-width: 700px;
 }
 
 .service-icon-lg {

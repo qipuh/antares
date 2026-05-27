@@ -63,14 +63,15 @@ export default {
       isScrolled: false,
       openDropdown: null,
       services: [
-        { id: 'ingenieria', title: 'Ingeniería Técnica', icon: '→' },
-        { id: 'hse', title: 'Seguridad y Salud (HSE)', icon: '→' },
-        { id: 'riesgos', title: 'Gestión de Riesgos', icon: '→' },
-        { id: 'capacitacion', title: 'Capacitación', icon: '→' },
-        { id: 'gestion-social', title: 'Gestión Social', icon: '→' },
-        { id: 'operaciones', title: 'Soporte Técnico', icon: '→' },
+        { id: 'ingenieria', title: 'Ingeniería y Consultoría Técnica', icon: '→' },
+        { id: 'hse', title: 'Seguridad, Salud Ocupacional y Medio Ambiente', icon: '→' },
+        { id: 'riesgos', title: 'Gestión de Riesgos y Cumplimiento Normativo', icon: '→' },
+        { id: 'capacitacion', title: 'Capacitación y Entrenamiento', icon: '→' },
+        { id: 'gestion-social', title: 'Gestión Social, Relacionamiento Comunitario y Sostenibilidad', icon: '→' },
+        { id: 'operaciones', title: 'Operaciones Especiales y Soporte Técnico', icon: '→' },
         { id: 'comercializacion', title: 'Comercialización', icon: '→' },
-        { id: 'alianzas', title: 'Alianzas', icon: '→' }
+        { id: 'comercializacion', title: 'Comercialización y Tecnología', icon: '→' },
+        { id: 'alianzas', title: 'Alianzas y Contratación', icon: '→' }
       ]
     }
   },

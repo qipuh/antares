@@ -29,7 +29,7 @@ async function createServer() {
   const httpServer = createHttpServer(async (req, res) => {
     // Check if it's a static file
     if (req.url.startsWith('/vid/') || req.url.startsWith('/img/')) {
-      const filePath = path.join(__dirname, 'public', req.url)
+      const filePath = path.join(__dirname, '..', 'public', req.url)
       if (existsSync(filePath)) {
         const ext = extname(filePath)
         const mimeType = MIME_TYPES[ext] || 'application/octet-stream'
